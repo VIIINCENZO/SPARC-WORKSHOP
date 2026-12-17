@@ -1,0 +1,659 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263449;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+:root {
+    --navy: #102b4e;
+    --blue: #174b7a;
+    --gold: #d9a441;
+    --light: #f3f6fa;
+    --text: #263449;
+}
+
+
+/* NAVIGATION */
+
+.header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 570px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(8,27,52,.95),
+        rgba(12,43,76,.75)),
+        url("https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85");
+
+    background-position: center;
+    background-size: cover;
+    color: white;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.hero-label {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    max-width: 650px;
+    font-size: 18px;
+    color: #e4eaf1;
+}
+
+.event-details {
+    display: flex;
+    gap: 70px;
+    margin: 35px 0;
+}
+
+.event-details strong {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.event-details p {
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 13px 27px;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: #14263b;
+}
+
+.btn-gold:hover {
+    background: #edbc5f;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--navy);
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--navy);
+}
+
+
+/* INSTITUTE STRIP */
+
+.institute-strip {
+    background: var(--navy);
+    color: white;
+    padding: 25px 0;
+}
+
+.institute-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.institute-content h3 {
+    color: var(--gold);
+}
+
+.institute-content p {
+    font-size: 13px;
+}
+
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 85px 0;
+}
+
+.light-bg {
+    background: var(--light);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.section-heading span {
+    color: #bb8628;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #6b7788;
+}
+
+
+/* ABOUT */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.about-text h3 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+}
+
+.about-highlight {
+    background: var(--navy);
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.about-highlight h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.about-highlight ul {
+    padding-left: 20px;
+}
+
+.about-highlight li {
+    margin-bottom: 12px;
+}
+
+
+/* PROFILES */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 8px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.profile-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.profile-placeholder {
+    width: 120px;
+    height: 120px;
+    background: #e4eaf1;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    color: #65758a;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.profile-card h3 {
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.profile-card p {
+    font-size: 14px;
+    color: #65758a;
+}
+
+.profile-card .designation {
+    color: #bd872e;
+    font-weight: bold;
+}
+
+
+/* PROGRAMME */
+
+.schedule-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-button {
+    padding: 12px 30px;
+    border: 1px solid var(--blue);
+    background: white;
+    color: var(--blue);
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.tab-button.active,
+.tab-button:hover {
+    background: var(--blue);
+    color: white;
+}
+
+.schedule-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.schedule-day {
+    display: none;
+}
+
+.schedule-day.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+.schedule-day h3 {
+    color: var(--navy);
+    margin-bottom: 25px;
+    font-size: 23px;
+}
+
+.schedule-item {
+    display: flex;
+    gap: 30px;
+    padding: 22px;
+    background: white;
+    border-left: 4px solid var(--gold);
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+.schedule-item span {
+    min-width: 110px;
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.schedule-item h4 {
+    color: var(--navy);
+}
+
+.schedule-item p {
+    color: #758195;
+    font-size: 14px;
+}
+
+.schedule-download {
+    text-align: center;
+    margin-top: 35px;
+}
+
+
+/* REGISTRATION */
+
+.registration-section {
+    background: var(--navy);
+    color: white;
+}
+
+.registration-section .section-heading h2 {
+    color: white;
+}
+
+.registration-section .section-heading p {
+    color: #d2dce8;
+}
+
+.registration-box {
+    background: white;
+    color: var(--text);
+    padding: 40px;
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.registration-box h3 {
+    color: var(--navy);
+    font-size: 25px;
+}
+
+.registration-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.registration-details strong {
+    color: var(--blue);
+}
+
+.registration-details p {
+    color: #66758a;
+}
+
+
+/* VENUE */
+
+.venue-box {
+    background: white;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    border-radius: 8px;
+}
+
+.venue-box h3 {
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.venue-map {
+    min-height: 180px;
+    background: #e4eaf1;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.venue-map a {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.contact-card {
+    padding: 30px;
+    border: 1px solid #e1e6ed;
+    border-radius: 8px;
+}
+
+.contact-card h3 {
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: #091c32;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.footer h2 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 14px;
+}
+
+.copyright {
+    margin-top: 20px;
+    color: #aebccc;
+}
+
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px 5%;
+        gap: 15px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .event-details {
+        gap: 25px;
+        flex-direction: column;
+    }
+
+    .institute-content {
+        flex-direction: column;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .profile-grid,
+    .registration-details,
+    .venue-box,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .registration-box {
+        padding: 25px 18px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}
