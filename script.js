@@ -1,10 +1,5 @@
 
-// ==================================
-// SPARC WORKSHOP WEBSITE JAVASCRIPT
-// ==================================
-
-
-// MOBILE NAVIGATION
+// MOBILE MENU
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -13,16 +8,16 @@ menuToggle.addEventListener("click", function () {
 
     navLinks.classList.toggle("show");
 
-    const menuOpen = navLinks.classList.contains("show");
+    const isOpen = navLinks.classList.contains("show");
 
-    menuToggle.setAttribute("aria-expanded", menuOpen);
+    menuToggle.setAttribute("aria-expanded", isOpen);
 
-    menuToggle.textContent = menuOpen ? "✕ Close" : "☰ Menu";
+    menuToggle.textContent = isOpen ? "✕ Close" : "☰ Menu";
 
 });
 
 
-// CLOSE MENU WHEN A NAVIGATION LINK IS CLICKED
+// CLOSE MENU AFTER NAVIGATION
 
 document.querySelectorAll(".nav-links a").forEach(function(link) {
 
@@ -39,14 +34,20 @@ document.querySelectorAll(".nav-links a").forEach(function(link) {
 });
 
 
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
 // CLOSE MENU WHEN CLICKING OUTSIDE
 
 document.addEventListener("click", function(event) {
 
-    const clickedMenu = navLinks.contains(event.target);
-    const clickedButton = menuToggle.contains(event.target);
+    const clickedInsideMenu = navLinks.contains(event.target);
+    const clickedToggle = menuToggle.contains(event.target);
 
-    if (!clickedMenu && !clickedButton) {
+    if (!clickedInsideMenu && !clickedToggle) {
 
         navLinks.classList.remove("show");
 
@@ -57,15 +58,3 @@ document.addEventListener("click", function(event) {
     }
 
 });
-
-
-// AUTOMATIC COPYRIGHT YEAR
-
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-
-    yearElement.textContent = new Date().getFullYear();
-
-}
-
