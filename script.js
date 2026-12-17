@@ -1,4 +1,9 @@
 
+// ==================================
+// SPARC WORKSHOP WEBSITE JAVASCRIPT
+// ==================================
+
+
 // MOBILE NAVIGATION
 
 const menuToggle = document.getElementById("menuToggle");
@@ -8,16 +13,16 @@ menuToggle.addEventListener("click", function () {
 
     navLinks.classList.toggle("show");
 
-    const isOpen = navLinks.classList.contains("show");
+    const menuOpen = navLinks.classList.contains("show");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute("aria-expanded", menuOpen);
 
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.textContent = menuOpen ? "✕ Close" : "☰ Menu";
 
 });
 
 
-// CLOSE MENU AFTER CLICKING A LINK
+// CLOSE MENU WHEN A NAVIGATION LINK IS CLICKED
 
 document.querySelectorAll(".nav-links a").forEach(function(link) {
 
@@ -27,50 +32,40 @@ document.querySelectorAll(".nav-links a").forEach(function(link) {
 
         menuToggle.setAttribute("aria-expanded", "false");
 
-        menuToggle.textContent = "☰";
+        menuToggle.textContent = "☰ Menu";
 
     });
 
 });
 
 
-// PROGRAMME DAY TABS
+// CLOSE MENU WHEN CLICKING OUTSIDE
 
-const tabButtons = document.querySelectorAll(".tab-button");
-const scheduleDays = document.querySelectorAll(".schedule-day");
+document.addEventListener("click", function(event) {
 
-tabButtons.forEach(function(button) {
+    const clickedMenu = navLinks.contains(event.target);
+    const clickedButton = menuToggle.contains(event.target);
 
-    button.addEventListener("click", function() {
+    if (!clickedMenu && !clickedButton) {
 
-        // Remove active class from all buttons
+        navLinks.classList.remove("show");
 
-        tabButtons.forEach(function(tab) {
-            tab.classList.remove("active");
-        });
+        menuToggle.setAttribute("aria-expanded", "false");
 
-        // Hide all schedule days
+        menuToggle.textContent = "☰ Menu";
 
-        scheduleDays.forEach(function(day) {
-            day.classList.remove("active");
-        });
-
-        // Activate selected button
-
-        button.classList.add("active");
-
-        // Display selected schedule
-
-        const selectedDay = button.getAttribute("data-day");
-
-        document.getElementById(selectedDay).classList.add("active");
-
-    });
+    }
 
 });
 
 
 // AUTOMATIC COPYRIGHT YEAR
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+
+    yearElement.textContent = new Date().getFullYear();
+
+}
+
