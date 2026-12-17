@@ -819,3 +819,45 @@ button {
   }
 }
 
+/* HEADER LOGOS */
+
+.nfsu-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+}
+
+.sparc-image {
+    width: 150px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.sparc-logo {
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .nfsu-logo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .sparc-image {
+        width: 95px;
+        height: 65px;
+    }
+
+    .brand-text h2 {
+        font-size: 15px;
+    }
+}
+
