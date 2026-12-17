@@ -1,25 +1,33 @@
 
 /* ==========================================
-   SPARC WORKSHOP WEBSITE JAVASCRIPT
+   SPARC INTERNATIONAL WORKSHOP
+   COMPLETE WEBSITE JAVASCRIPT
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    // ======================================
+    // COPYRIGHT YEAR
+    // ======================================
+
     const year = document.getElementById("year");
-
-
-    // AUTOMATIC COPYRIGHT YEAR
 
     if (year) {
         year.textContent = new Date().getFullYear();
     }
 
 
-    // MOBILE MENU
+    // ======================================
+    // MOBILE NAVIGATION
+    // ======================================
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
 
     if (menuToggle && navLinks) {
+
+        // OPEN AND CLOSE MENU
 
         menuToggle.addEventListener("click", function () {
 
@@ -37,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-        // CLOSE MENU AFTER NAVIGATION
+        // CLOSE MENU AFTER CLICKING A LINK
 
         navLinks.querySelectorAll("a").forEach(function (link) {
 
@@ -85,15 +93,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // ======================================
     // SMOOTH SCROLLING
+    // ======================================
 
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 
         link.addEventListener("click", function (event) {
 
-            const target = document.querySelector(
-                this.getAttribute("href")
-            );
+            const targetId = this.getAttribute("href");
+
+            const target = document.querySelector(targetId);
 
             if (target) {
 
@@ -104,10 +114,36 @@ document.addEventListener("DOMContentLoaded", function () {
                     block: "start"
                 });
 
+                // Update URL hash without jumping again
+                history.replaceState(null, "", targetId);
+
             }
 
         });
 
     });
+
+
+    // ======================================
+    // ENQUIRY FORM BASIC VALIDATION
+    // ======================================
+
+    const enquiryForm = document.getElementById("enquiryForm");
+
+    if (enquiryForm) {
+
+        enquiryForm.addEventListener("submit", function (event) {
+
+            if (!enquiryForm.checkValidity()) {
+
+                event.preventDefault();
+
+                enquiryForm.reportValidity();
+
+            }
+
+        });
+
+    }
 
 });
