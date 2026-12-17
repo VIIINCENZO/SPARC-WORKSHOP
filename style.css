@@ -861,3 +861,35 @@ button {
     }
 }
 
+/* HERO WORKSHOP POSTER */
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 768px) {
+
+    .hero-image {
+        margin-top: 25px;
+    }
+
+    .hero-image img {
+        max-width: 350px;
+    }
+
+}
+
