@@ -1,20 +1,531 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPARC Workshop | Academic Workshop</title>
+
+    <meta name="description"
+          content="Official website of the SPARC Workshop. Explore the programme, speakers, organizers and registration details.">
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>Welcome to My Website!</h1>
+<!-- NAVIGATION -->
+<header class="header">
+    <nav class="navbar container">
 
-    <p>Hello! I created my first website using GitHub.</p>
+        <a href="#home" class="logo">
+            <span>SPARC</span>
+            <small>WORKSHOP</small>
+        </a>
 
-    <button onclick="showMessage()">
-        Click Me
-    </button>
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
 
-    <script src="script.js"></script>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#organizers">Organizers</a></li>
+            <li><a href="#speakers">Speakers</a></li>
+            <li><a href="#programme">Programme</a></li>
+            <li><a href="#registration">Registration</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content container">
+
+        <p class="hero-label">
+            SPARC PROJECT | ACADEMIC WORKSHOP
+        </p>
+
+        <h1>
+            SPARC Workshop
+            <br>
+            <span>International Symposium</span>
+        </h1>
+
+        <p class="hero-description">
+            Advancing Research, Innovation and Academic Collaboration
+            through Knowledge Sharing and Scientific Excellence.
+        </p>
+
+        <div class="event-details">
+            <div>
+                <strong>DATE</strong>
+                <p>[Workshop Dates]</p>
+            </div>
+
+            <div>
+                <strong>VENUE</strong>
+                <p>[Institute / University]</p>
+            </div>
+        </div>
+
+        <div class="hero-buttons">
+            <a href="#registration" class="btn btn-gold">
+                Register Now
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                Explore Workshop
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INSTITUTE INFORMATION -->
+<section class="institute-strip">
+    <div class="container institute-content">
+        <div>
+            <h3>[Institute Name]</h3>
+            <p>[Department / Centre Name]</p>
+        </div>
+
+        <div>
+            <h3>SPARC</h3>
+            <p>Scheme for Promotion of Academic and Research Collaboration</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>INTRODUCTION</span>
+            <h2>About the Workshop</h2>
+            <p>
+                Learn about the objectives, research themes and
+                academic significance of this workshop.
+            </p>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-text">
+                <h3>Welcome to the SPARC Workshop</h3>
+
+                <p>
+                    The SPARC Workshop aims to bring together
+                    researchers, academicians, scientists and students
+                    to exchange knowledge and discuss recent
+                    developments in the field.
+                </p>
+
+                <p>
+                    The workshop will include expert lectures,
+                    technical sessions, interactive discussions,
+                    demonstrations and collaborative research activities.
+                </p>
+
+                <p>
+                    Participants will gain exposure to emerging
+                    research methodologies, practical applications
+                    and opportunities for international collaboration.
+                </p>
+            </div>
+
+            <div class="about-highlight">
+                <h3>Workshop Highlights</h3>
+
+                <ul>
+                    <li>Expert lectures by international speakers</li>
+                    <li>Technical and research presentations</li>
+                    <li>Hands-on demonstration sessions</li>
+                    <li>Academic networking opportunities</li>
+                    <li>Collaborative research discussions</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ORGANIZERS -->
+<section class="section light-bg" id="organizers">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>OUR TEAM</span>
+            <h2>Organizing Committee</h2>
+            <p>Meet the people coordinating this workshop.</p>
+        </div>
+
+        <div class="profile-grid">
+
+            <div class="profile-card">
+                <div class="profile-placeholder">PHOTO</div>
+                <h3>[Organizer Name]</h3>
+                <p class="designation">Chief Patron</p>
+                <p>[Department and Institute]</p>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-placeholder">PHOTO</div>
+                <h3>[Organizer Name]</h3>
+                <p class="designation">Workshop Coordinator</p>
+                <p>[Department and Institute]</p>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-placeholder">PHOTO</div>
+                <h3>[Organizer Name]</h3>
+                <p class="designation">Organizing Secretary</p>
+                <p>[Department and Institute]</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SPEAKERS -->
+<section class="section" id="speakers">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>EXPERT TALKS</span>
+            <h2>Invited Speakers</h2>
+            <p>Distinguished experts and researchers.</p>
+        </div>
+
+        <div class="profile-grid">
+
+            <div class="profile-card speaker-card">
+                <div class="profile-placeholder">PHOTO</div>
+                <h3>[Speaker Name]</h3>
+                <p class="designation">Keynote Speaker</p>
+                <p>[University / Institution]</p>
+            </div>
+
+            <div class="profile-card speaker-card">
+                <div class="profile-placeholder">PHOTO</div>
+                <h3>[Speaker Name]</h3>
+                <p class="designation">Invited Speaker</p>
+                <p>[University / Institution]</p>
+            </div>
+
+            <div class="profile-card speaker-card">
+                <div class="profile-placeholder">PHOTO</div>
+                <h3>[Speaker Name]</h3>
+                <p class="designation">Invited Speaker</p>
+                <p>[University / Institution]</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROGRAMME -->
+<section class="section light-bg" id="programme">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>EVENT SCHEDULE</span>
+            <h2>Workshop Programme</h2>
+            <p>Explore the sessions planned for each day.</p>
+        </div>
+
+        <div class="schedule-tabs">
+            <button class="tab-button active" data-day="day1">
+                Day 1
+            </button>
+
+            <button class="tab-button" data-day="day2">
+                Day 2
+            </button>
+
+            <button class="tab-button" data-day="day3">
+                Day 3
+            </button>
+        </div>
+
+        <div class="schedule-content">
+
+            <div class="schedule-day active" id="day1">
+
+                <h3>Day 1 – [Date]</h3>
+
+                <div class="schedule-item">
+                    <span>09:00 AM</span>
+                    <div>
+                        <h4>Registration and Welcome</h4>
+                        <p>Participant registration and inaugural session.</p>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <span>10:00 AM</span>
+                    <div>
+                        <h4>Inaugural Lecture</h4>
+                        <p>Opening address and introduction to the workshop.</p>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <span>11:30 AM</span>
+                    <div>
+                        <h4>Technical Session I</h4>
+                        <p>Expert presentation and discussion.</p>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <span>02:00 PM</span>
+                    <div>
+                        <h4>Hands-on Session</h4>
+                        <p>Practical demonstration and interaction.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="schedule-day" id="day2">
+
+                <h3>Day 2 – [Date]</h3>
+
+                <div class="schedule-item">
+                    <span>09:30 AM</span>
+                    <div>
+                        <h4>Expert Lecture</h4>
+                        <p>Advanced topics and research developments.</p>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <span>11:30 AM</span>
+                    <div>
+                        <h4>Technical Session II</h4>
+                        <p>Research presentations and discussions.</p>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <span>02:00 PM</span>
+                    <div>
+                        <h4>Demonstration Session</h4>
+                        <p>Interactive practical activities.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="schedule-day" id="day3">
+
+                <h3>Day 3 – [Date]</h3>
+
+                <div class="schedule-item">
+                    <span>09:30 AM</span>
+                    <div>
+                        <h4>International Symposium</h4>
+                        <p>Invited talks and scientific discussions.</p>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <span>12:00 PM</span>
+                    <div>
+                        <h4>Research Discussion</h4>
+                        <p>Collaborative research and future opportunities.</p>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <span>03:00 PM</span>
+                    <div>
+                        <h4>Valedictory Session</h4>
+                        <p>Closing remarks and certificate distribution.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="schedule-download">
+            <a href="#" class="btn btn-primary">
+                Download Detailed Programme
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- REGISTRATION -->
+<section class="section registration-section" id="registration">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>JOIN US</span>
+            <h2>Registration</h2>
+            <p>
+                Interested participants are invited to register
+                for the SPARC Workshop.
+            </p>
+        </div>
+
+        <div class="registration-box">
+
+            <h3>Registration Information</h3>
+
+            <p>
+                Please refer to the registration guidelines
+                and complete the application form.
+            </p>
+
+            <div class="registration-details">
+                <div>
+                    <strong>Registration Fee</strong>
+                    <p>[Enter Registration Fee]</p>
+                </div>
+
+                <div>
+                    <strong>Last Date</strong>
+                    <p>[Enter Last Date]</p>
+                </div>
+
+                <div>
+                    <strong>Mode</strong>
+                    <p>[Online / Offline]</p>
+                </div>
+            </div>
+
+            <a href="#" class="btn btn-gold">
+                Registration Form
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- VENUE -->
+<section class="section light-bg" id="venue">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>LOCATION</span>
+            <h2>Venue and Travel</h2>
+        </div>
+
+        <div class="venue-box">
+
+            <div>
+                <h3>[Institute / University Name]</h3>
+
+                <p>
+                    [Department Name]<br>
+                    [Institute Address]<br>
+                    [City, State, PIN Code]
+                </p>
+
+                <p>
+                    For travel and accommodation information,
+                    please contact the organizing committee.
+                </p>
+            </div>
+
+            <div class="venue-map">
+                <p>MAP / CAMPUS LOCATION</p>
+                <a href="https://www.google.com/maps"
+                   target="_blank" rel="noopener">
+                    View on Google Maps
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>GET IN TOUCH</span>
+            <h2>Contact Us</h2>
+            <p>For queries regarding the workshop and registration.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <h3>Workshop Coordinator</h3>
+                <p>[Name]</p>
+                <p>[Department / Institute]</p>
+                <p>Email: [Email Address]</p>
+                <p>Phone: [Contact Number]</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Organizing Secretary</h3>
+                <p>[Name]</p>
+                <p>[Department / Institute]</p>
+                <p>Email: [Email Address]</p>
+                <p>Phone: [Contact Number]</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container">
+
+        <h2>SPARC Workshop</h2>
+
+        <p>
+            [Institute Name] | [Department Name]
+        </p>
+
+        <p class="copyright">
+            © <span id="year"></span> SPARC Workshop.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
