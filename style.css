@@ -680,99 +680,200 @@ textarea {
 }
 
 
+
 /* ==========================================
-   VENUE AND GOOGLE MAP
+   SPARC - VENUE SECTION
+   Refined Institutional Design
 ========================================== */
 
 .venue-layout {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 35px;
-  align-items: stretch;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+    align-items: center;
 }
 
+/* VENUE DETAILS CARD */
+
 .venue-details {
-  padding: 20px 5px;
+    background: #ffffff;
+    padding: 30px;
+    border: 1px solid #e8edf2;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(20, 45, 75, 0.05);
 }
 
 .venue-details h3 {
-  color: var(--navy);
-  font-size: 25px;
-  line-height: 1.4;
-  margin-bottom: 10px;
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 12px;
 }
 
 .venue-name {
-  color: #a67524;
-  font-weight: 700;
-  font-size: 16px;
-  margin-bottom: 28px;
+    color: #ad812d;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
 }
 
+/* VENUE INFORMATION */
+
 .venue-info {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 
 .venue-info-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.venue-info-item:last-child {
+    border-bottom: none;
 }
 
 .venue-icon {
-  font-size: 22px;
-  color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    width: 38px;
+    height: 38px;
+    background: #f3f6fa;
+    border-radius: 50%;
+    font-size: 17px;
+    color: var(--navy);
 }
 
 .venue-info-item strong {
-  color: var(--muted);
-  font-size: 13px;
+    display: block;
+    color: #778394;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
 }
 
 .venue-info-item p {
-  color: var(--navy);
-  font-size: 14px;
-  line-height: 1.7;
-  margin-top: 4px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    margin: 0;
 }
 
+/* MAP BUTTON */
+
 .map-button {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 12px 23px;
-  background: var(--purple);
-  color: white;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: var(--navy);
+    color: #ffffff;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
 }
 
 .map-button:hover {
-  background: var(--gold);
-  color: white;
+    background: #b58a35;
+    color: #ffffff;
+    transform: translateY(-2px);
 }
 
+/* GOOGLE MAP */
+
 .venue-map {
-  width: 100%;
-  min-height: 380px;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    width: 100%;
+    height: 340px;
+    min-height: 340px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 10px 30px rgba(20, 45, 75, 0.08);
+    background: #f4f6f8;
 }
 
 .venue-map iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 380px;
-  border: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;
 }
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .venue-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .venue-details {
+        padding: 23px;
+    }
+
+    .venue-map {
+        height: 320px;
+        min-height: 320px;
+    }
+
+    .venue-map iframe {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .venue-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .venue-details {
+        padding: 22px;
+    }
+
+    .venue-details h3 {
+        font-size: 22px;
+    }
+
+    .venue-name {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .venue-map {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .venue-map iframe {
+        min-height: 260px;
+    }
+
+    .map-button {
+        width: 100%;
+    }
+}
+
 
 
 /* ==========================================
