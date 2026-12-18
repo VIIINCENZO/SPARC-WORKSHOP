@@ -748,381 +748,203 @@
 </section>
 
 
-<!-- ======================================
-     VENUE
-====================================== -->
 
-<section class="section grey-bg" id="venue">
+<!-- ==========================================
+     VENUE & ENQUIRY SECTION
+========================================== -->
 
-  <div class="container">
+<section class="section venue-contact-section" id="venue-contact">
 
-    <div class="section-heading">
+    <div class="container">
 
-      <span>LOCATION</span>
+        <!-- SECTION HEADING -->
 
-      <h2>Workshop Venue</h2>
-
-      <p>
-        We look forward to welcoming you.
-      </p>
-
-      <div class="heading-line"></div>
-
-    </div>
-
-
-    <div class="venue-layout">
+        <div class="section-heading">
+            <span class="section-label">LOCATION & ENQUIRIES</span>
+            <h2>Workshop Venue</h2>
+            <p>
+                Join us at the National Forensic Sciences University,
+                Gandhinagar, Gujarat.
+            </p>
+            <div class="gold-line"></div>
+        </div>
 
 
-      <!-- LEFT: VENUE INFORMATION -->
+        <!-- VENUE DETAILS -->
 
-      <div class="venue-details">
+        <div class="venue-layout">
 
-        <h3>National Forensic Sciences University</h3>
+            <div class="venue-details">
 
-        <p class="venue-name">
-          Banquet Hall, IGH, NFSU
-        </p>
+                <span class="venue-icon">📍</span>
 
+                <h3>Workshop Venue</h3>
 
-        <div class="venue-info">
+                <div class="venue-name">
+                    Banquet Hall, IGH, NFSU
+                </div>
 
-          <div class="venue-info-item">
+                <div class="venue-info">
 
-            <span class="venue-icon">⌖</span>
+                    <div class="venue-info-item">
+                        <strong>Institution</strong>
+                        <p>National Forensic Sciences University</p>
+                    </div>
 
-            <div>
-              <strong>Address</strong>
+                    <div class="venue-info-item">
+                        <strong>Location</strong>
+                        <p>Gandhinagar, Gujarat, India</p>
+                    </div>
 
-              <p>
-                National Forensic Sciences University,
-                Sector 9, Gandhinagar,
-                Gujarat 382007, India.
-              </p>
+                    <div class="venue-info-item">
+                        <strong>Workshop Dates</strong>
+                        <p>7–8 January 2027</p>
+                    </div>
+
+                    <div class="venue-info-item">
+                        <strong>Workshop Timings</strong>
+                        <p>To be announced</p>
+                    </div>
+
+                </div>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=National+Forensic+Sciences+University+Gandhinagar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="map-button">
+                    View Location on Google Maps ↗
+                </a>
+
             </div>
 
-          </div>
 
+            <!-- GOOGLE MAP -->
 
-          <div class="venue-info-item">
+            <div class="venue-map">
 
-            <span class="venue-icon">▦</span>
+                <iframe
+                    src="https://maps.google.com/maps?q=National%20Forensic%20Sciences%20University%20Gandhinagar&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
 
-            <div>
-              <strong>Workshop Dates</strong>
-
-              <p>7–8 January</p>
             </div>
-
-          </div>
-
-
-          <div class="venue-info-item">
-
-            <span class="venue-icon">⌖</span>
-
-            <div>
-              <strong>Venue</strong>
-
-              <p>Banquet Hall, IGH, NFSU</p>
-            </div>
-
-          </div>
 
         </div>
 
 
-        <a
-          href="https://www.google.com/maps/search/?api=1&query=National+Forensic+Sciences+University+Sector+9+Gandhinagar+Gujarat"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="map-button">
+        <!-- ENQUIRY FORM -->
 
-          Open in Google Maps ↗
+        <div class="enquiry-wrapper" id="enquiry">
 
-        </a>
+            <div class="enquiry-header">
 
-      </div>
+                <span class="section-label">GET IN TOUCH</span>
+
+                <h3>Send an Enquiry</h3>
+
+                <p>
+                    Have questions regarding the workshop?
+                    Submit your enquiry using the form below.
+                    Our organising team will get back to you.
+                </p>
+
+            </div>
 
 
-      <!-- RIGHT: GOOGLE MAP -->
+            <form
+                id="enquiryForm"
+                class="enquiry-form"
+                action="YOUR_EXISTING_FORMSPREE_ACTION_URL"
+                method="POST">
 
-      <div class="venue-map">
+                <div class="form-row">
 
-        <iframe
-          src="https://maps.google.com/maps?q=National%20Forensic%20Sciences%20University%2C%20Sector%209%2C%20Gandhinagar%2C%20Gujarat&t=&z=15&ie=UTF8&iwloc=&output=embed"
-          loading="lazy"
-          allowfullscreen
-          referrerpolicy="no-referrer-when-downgrade"
-          title="National Forensic Sciences University Location Map">
-        </iframe>
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
 
-      </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label for="organisation">
+                        Organisation / Institution *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="organisation"
+                        name="organisation"
+                        placeholder="Enter your institution"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="enquiryType">
+                        Nature of Enquiry *
+                    </label>
+
+                    <select
+                        id="enquiryType"
+                        name="enquiry_type"
+                        required>
+
+                        <option value="">Select an Option</option>
+                        <option>Workshop Registration</option>
+                        <option>Participation Details</option>
+                        <option>Academic Collaboration</option>
+                        <option>Programme and Speakers</option>
+                        <option>General Enquiry</option>
+                        <option>Other</option>
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="message">Your Message *</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your enquiry here..."
+                        required></textarea>
+                </div>
+
+
+                <button type="submit" class="enquiry-submit">
+                    Send Enquiry →
+                </button>
+
+            </form>
+
+        </div>
 
     </div>
-
-  </div>
 
 </section>
 
-
-<!-- ======================================
-     CONTACT AND ENQUIRY
-====================================== -->
-
-<section class="contact-section" id="contact">
-
-  <div class="container contact-layout">
-
-
-    <!-- LEFT: CONTACT INFORMATION -->
-
-    <div class="contact-left">
-
-      <div class="contact-accent"></div>
-
-      <h2>Contact</h2>
-
-
-      <!-- ADDRESS -->
-
-      <div class="contact-detail">
-
-        <div class="contact-icon">⌖</div>
-
-        <div>
-
-          <span>Address</span>
-
-          <p>
-            National Forensic Sciences University<br>
-            Sector 9, Gandhinagar<br>
-            Gujarat 382007, India
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <!-- EMAIL -->
-
-      <div class="contact-detail">
-
-        <div class="contact-icon">✉</div>
-
-        <div>
-
-          <span>Email</span>
-
-          <p>
-            <a href="mailto:YOUR_WORKSHOP_EMAIL">
-              YOUR_WORKSHOP_EMAIL
-            </a>
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <!-- OFFICE HOURS -->
-
-      <div class="contact-detail">
-
-        <div class="contact-icon">◷</div>
-
-        <div>
-
-          <span>Enquiry Hours</span>
-
-          <p>
-            Monday to Friday<br>
-            10:00 AM to 6:00 PM IST
-          </p>
-
-        </div>
-
-      </div>
-
-    <!-- RIGHT: ENQUIRY FORM -->
-
-    <div class="enquiry-card">
-
-      <div class="enquiry-top-line"></div>
-
-      <h3>Send an Enquiry</h3>
-
-      <p class="enquiry-description">
-        Have a question about the workshop?
-        Send us your enquiry and the organising team
-        will get back to you.
-      </p>
-
-
-      <form
-        id="enquiryForm"
-        action="https://formspree.io/f/YOUR_FORM_ID"
-        method="POST">
-
-        <input
-          type="hidden"
-          name="_subject"
-          value="New SPARC Workshop Enquiry">
-
-
-        <!-- FULL NAME AND EMAIL -->
-
-        <div class="form-row">
-
-          <div class="form-group">
-
-            <label for="fullName">
-              Full Name <span>*</span>
-            </label>
-
-            <input
-              type="text"
-              id="fullName"
-              name="Full Name"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              required>
-
-          </div>
-
-
-          <div class="form-group">
-
-            <label for="email">
-              Email <span>*</span>
-            </label>
-
-            <input
-              type="email"
-              id="email"
-              name="Email"
-              placeholder="Enter your email"
-              autocomplete="email"
-              required>
-
-          </div>
-
-        </div>
-
-
-        <!-- ORGANISATION -->
-
-        <div class="form-group">
-
-          <label for="organisation">
-            Organisation or Institution <span>*</span>
-          </label>
-
-          <input
-            type="text"
-            id="organisation"
-            name="Organisation"
-            placeholder="Enter your institution name"
-            autocomplete="organization"
-            required>
-
-        </div>
-
-
-        <!-- ENQUIRY TYPE -->
-
-        <div class="form-group">
-
-          <label for="enquiryType">
-            Nature of Enquiry <span>*</span>
-          </label>
-
-          <select
-            id="enquiryType"
-            name="Nature of Enquiry"
-            required>
-
-            <option value="" disabled selected>
-              Select an Option
-            </option>
-
-            <option value="Workshop Registration">
-              Workshop Registration
-            </option>
-
-            <option value="Programme and Schedule">
-              Programme and Schedule
-            </option>
-
-            <option value="Speaker and Collaboration">
-              Speaker and Collaboration
-            </option>
-
-            <option value="Accommodation and Travel">
-              Accommodation and Travel
-            </option>
-
-            <option value="Participation and Eligibility">
-              Participation and Eligibility
-            </option>
-
-            <option value="General Enquiry">
-              General Enquiry
-            </option>
-
-            <option value="Other">
-              Other
-            </option>
-
-          </select>
-
-        </div>
-
-
-        <!-- MESSAGE -->
-
-        <div class="form-group">
-
-          <label for="message">
-            Message <span>*</span>
-          </label>
-
-          <textarea
-            id="message"
-            name="Message"
-            rows="6"
-            placeholder="Write your enquiry here..."
-            required></textarea>
-
-        </div>
-
-
-        <!-- SUBMIT -->
-
-        <button
-          type="submit"
-          class="enquiry-submit">
-
-          Send Enquiry
-          <span>→</span>
-
-        </button>
-
-
-        <p class="form-note">
-          Fields marked with * are mandatory.
-        </p>
-
-      </form>
-
-    </div>
-
-  </div>
-
-</section>
-
-</main>
 
 
 <!-- ======================================
