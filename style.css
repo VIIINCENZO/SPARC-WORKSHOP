@@ -1,13 +1,17 @@
 
-/* =========================================
+/* ==========================================
    SPARC INTERNATIONAL WORKSHOP
    COMPLETE WEBSITE STYLESHEET
-========================================= */
+========================================== */
+
+
+/* GLOBAL SETTINGS */
 
 :root {
   --navy: #173d63;
   --blue: #28618e;
-  --gold: #d99a36;
+  --gold: #d9ad48;
+  --purple: #302c67;
   --light-blue: #edf3f9;
   --light-grey: #f5f7f9;
   --border: #e0e7ee;
@@ -24,7 +28,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 75px;
 }
 
 body {
@@ -43,7 +47,10 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -53,7 +60,10 @@ button {
   margin: auto;
 }
 
-/* TOP BAR */
+
+/* ==========================================
+   TOP BAR
+========================================== */
 
 .top-bar {
   background: var(--navy);
@@ -68,12 +78,15 @@ button {
   gap: 12px;
 }
 
-/* INSTITUTIONAL HEADER */
+
+/* ==========================================
+   INSTITUTIONAL LOGO HEADER
+========================================== */
 
 .header {
   background: white;
-  border-bottom: 1px solid var(--border);
   padding: 10px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .institutional-header {
@@ -89,26 +102,29 @@ button {
   min-width: 0;
   height: 75px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
 .institution-logo img {
-  max-width: 100%;
-  max-height: 70px;
   width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 70px;
   object-fit: contain;
 }
 
 .logo-divider {
-  height: 48px;
   width: 1px;
+  height: 48px;
   background: #d9e0e7;
   flex-shrink: 0;
 }
 
-/* NAVIGATION */
+
+/* ==========================================
+   NAVIGATION
+========================================== */
 
 .navbar {
   background: var(--light-blue);
@@ -132,10 +148,10 @@ button {
 .nav-links a {
   display: block;
   padding: 13px 8px;
+  color: var(--navy);
   font-size: 13px;
   font-weight: 700;
-  color: var(--navy);
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .nav-links a:hover {
@@ -153,7 +169,10 @@ button {
   cursor: pointer;
 }
 
-/* HERO SECTION */
+
+/* ==========================================
+   HERO SECTION
+========================================== */
 
 .hero {
   background: linear-gradient(
@@ -167,16 +186,29 @@ button {
 
 .hero-inner {
   display: grid;
-  grid-template-columns: .95fr 1.05fr;
+  grid-template-columns: 0.95fr 1.05fr;
   gap: 42px;
   align-items: center;
 }
 
-/* HERO TITLE */
-
 .hero-text {
   max-width: 570px;
 }
+
+.event-tag {
+  display: inline-block;
+  color: #a67524;
+  background: #fff3dd;
+  padding: 5px 11px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+
+
+/* HERO TITLE */
 
 .workshop-title {
   display: flex;
@@ -190,7 +222,7 @@ button {
   font-size: clamp(30px, 3.4vw, 43px);
   font-weight: 800;
   color: var(--navy);
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
   line-height: 1.2;
 }
 
@@ -236,7 +268,8 @@ button {
   margin-bottom: 15px;
 }
 
-/* BUTTONS */
+
+/* HERO BUTTONS */
 
 .hero-buttons {
   display: flex;
@@ -253,7 +286,7 @@ button {
   font-size: 13px;
   font-weight: 700;
   text-align: center;
-  transition: .25s;
+  transition: 0.25s;
 }
 
 .btn-primary {
@@ -277,14 +310,17 @@ button {
   transform: translateY(-2px);
 }
 
-/* COLLABORATION PANEL */
+
+/* ==========================================
+   COLLABORATION PANEL
+========================================== */
 
 .collaboration-panel {
   background: white;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 26px 18px;
-  box-shadow: 0 10px 35px rgba(23,61,99,.07);
+  box-shadow: 0 10px 35px rgba(23,61,99,0.07);
 }
 
 .collaboration-heading {
@@ -312,13 +348,13 @@ button {
   margin: 12px auto;
 }
 
+
 /* THREE HORIZONTAL CARDS */
 
 .collaboration-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 11px;
-  align-items: stretch;
 }
 
 .collaboration-card {
@@ -328,13 +364,13 @@ button {
   border: 1px solid #e5eaf0;
   background: #f8fafc;
   border-radius: 8px;
-  transition: .25s;
+  transition: 0.25s;
 }
 
 .collaboration-card:hover {
   transform: translateY(-4px);
   border-color: var(--gold);
-  box-shadow: 0 7px 18px rgba(23,61,99,.08);
+  box-shadow: 0 7px 18px rgba(23,61,99,0.08);
 }
 
 .collaboration-image {
@@ -350,7 +386,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .3s;
+  transition: transform 0.3s;
 }
 
 .collaboration-card:hover img {
@@ -380,7 +416,10 @@ button {
   font-weight: 700;
 }
 
-/* GENERAL SECTIONS */
+
+/* ==========================================
+   GENERAL SECTIONS
+========================================== */
 
 .section {
   padding: 70px 0;
@@ -413,22 +452,29 @@ button {
   font-size: 14px;
 }
 
-/* ABOUT SECTION */
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.3fr .9fr;
-  gap: 35px;
-  align-items: start;
+/* ==========================================
+   ABOUT SECTION
+========================================== */
+
+.about-content {
+  display: block;
+  width: 100%;
+  max-width: 1050px;
+  margin: auto;
 }
 
-.about-text h3 {
+.about-content h3 {
   color: var(--navy);
   font-size: 21px;
-  margin-bottom: 13px;
+  margin: 22px 0 13px;
 }
 
-.about-text p {
+.about-content h3:first-child {
+  margin-top: 0;
+}
+
+.about-content p {
   color: #566574;
   font-size: 14px;
   line-height: 1.9;
@@ -436,58 +482,55 @@ button {
 }
 
 .about-subheading {
-  margin-top: 25px;
+  margin-top: 28px;
 }
 
-.workshop-highlights {
-  padding-left: 22px;
+.content-list {
+  padding-left: 23px;
   line-height: 1.9;
   font-size: 14px;
+  color: #566574;
 }
 
-.workshop-highlights li {
+.content-list li {
   padding-left: 4px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-.about-box {
-  background: white;
+.participant-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.participant-list li {
+  padding: 15px;
   border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 24px;
+  border-left: 3px solid var(--gold);
+  border-radius: 5px;
+  background: #ffffff;
 }
 
-.about-box h3 {
+.participant-list strong {
+  display: block;
   color: var(--navy);
-  margin-bottom: 12px;
+  font-size: 14px;
+  margin-bottom: 5px;
 }
 
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
-}
-
-.detail-row:last-child {
-  border-bottom: 0;
-}
-
-.detail-row span {
+.participant-list span {
+  display: block;
   color: var(--muted);
-  flex: 0 0 30%;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-.detail-row strong {
-  color: var(--navy);
-  text-align: right;
-  flex: 1;
-}
 
-/* PEOPLE CARDS */
+/* ==========================================
+   ORGANIZERS AND SPEAKERS
+========================================== */
 
 .people-grid {
   display: grid;
@@ -501,12 +544,12 @@ button {
   border-radius: 9px;
   padding: 25px 18px;
   text-align: center;
-  transition: .25s;
+  transition: 0.25s;
 }
 
 .person-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(23,61,99,.08);
+  box-shadow: 0 8px 22px rgba(23,61,99,0.08);
   border-color: #b8cad9;
 }
 
@@ -540,7 +583,10 @@ button {
   margin: 5px 0;
 }
 
-/* PROGRAMME */
+
+/* ==========================================
+   PROGRAMME
+========================================== */
 
 .programme-box {
   max-width: 850px;
@@ -584,7 +630,10 @@ button {
   margin-top: 20px;
 }
 
-/* REGISTRATION */
+
+/* ==========================================
+   REGISTRATION
+========================================== */
 
 .registration-box {
   max-width: 900px;
@@ -630,72 +679,462 @@ button {
   margin-top: 8px;
 }
 
-/* VENUE */
 
-.venue-card {
+
+/* ==========================================
+   SPARC - VENUE SECTION
+   Refined Institutional Design
+========================================== */
+
+.venue-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+    align-items: center;
+}
+
+/* VENUE DETAILS CARD */
+
+.venue-details {
+    background: #ffffff;
+    padding: 30px;
+    border: 1px solid #e8edf2;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(20, 45, 75, 0.05);
+}
+
+.venue-details h3 {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.venue-name {
+    color: #ad812d;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* VENUE INFORMATION */
+
+.venue-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.venue-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.venue-info-item:last-child {
+    border-bottom: none;
+}
+
+.venue-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    width: 38px;
+    height: 38px;
+    background: #f3f6fa;
+    border-radius: 50%;
+    font-size: 17px;
+    color: var(--navy);
+}
+
+.venue-info-item strong {
+    display: block;
+    color: #778394;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.venue-info-item p {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* MAP BUTTON */
+
+.map-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: var(--navy);
+    color: #ffffff;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.map-button:hover {
+    background: #b58a35;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* GOOGLE MAP */
+
+.venue-map {
+    width: 100%;
+    height: 340px;
+    min-height: 340px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 10px 30px rgba(20, 45, 75, 0.08);
+    background: #f4f6f8;
+}
+
+.venue-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .venue-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .venue-details {
+        padding: 23px;
+    }
+
+    .venue-map {
+        height: 320px;
+        min-height: 320px;
+    }
+
+    .venue-map iframe {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .venue-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .venue-details {
+        padding: 22px;
+    }
+
+    .venue-details h3 {
+        font-size: 22px;
+    }
+
+    .venue-name {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .venue-map {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .venue-map iframe {
+        min-height: 260px;
+    }
+
+    .map-button {
+        width: 100%;
+    }
+}
+
+
+
+/* ==========================================
+   CONTACT SECTION
+========================================== */
+
+.contact-section {
+  background: #ffffff;
+  padding: 85px 0 95px;
+}
+
+.contact-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  align-items: center;
-  padding: 30px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 9px;
+  gap: 75px;
+  align-items: start;
 }
 
-.venue-card h3 {
-  color: var(--navy);
-  margin-bottom: 12px;
+
+/* LEFT CONTACT DETAILS */
+
+.contact-left {
+  padding-top: 5px;
 }
 
-.venue-card p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 14px;
+.contact-accent {
+  width: 48px;
+  height: 8px;
+  background: var(--gold);
+  transform: skewX(-35deg);
+  margin-bottom: 23px;
 }
 
-.venue-photo {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  border-radius: 7px;
-}
-
-.map-link {
-  color: var(--blue);
-  font-size: 13px;
+.contact-left h2 {
+  color: var(--purple);
+  font-size: 43px;
+  line-height: 1.2;
+  margin-bottom: 22px;
   font-weight: 700;
 }
 
-/* CONTACT */
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 0;
+  border-top: 1px solid #e4e4e8;
+}
 
-.contact-box {
-  max-width: 850px;
-  margin: auto;
+.contact-icon {
+  width: 41px;
+  height: 41px;
+  min-width: 41px;
+  border: 1px solid #e0e0e6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--purple);
+  font-size: 20px;
+}
+
+.contact-detail span {
+  display: block;
+  color: #747486;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.contact-detail p {
+  color: #29283d;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.contact-detail a {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+
+/* CONTACT MAP */
+
+.contact-map {
+  position: relative;
+  width: 100%;
+  height: 265px;
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e2e8;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.contact-map-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ffffff;
+  color: #2869bd;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.contact-map-link:hover {
+  background: var(--purple);
+  color: #ffffff;
+}
+
+
+/* ENQUIRY FORM CARD */
+
+.enquiry-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e3e3e8;
+  border-radius: 17px;
+  padding: 37px 34px;
+  box-shadow: 0 12px 35px rgba(38,34,91,0.07);
+  overflow: hidden;
+}
+
+.enquiry-top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gold);
+}
+
+.enquiry-card h3 {
+  color: var(--purple);
+  font-size: 23px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.enquiry-description {
+  font-size: 13px;
+  color: #777787;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+
+/* FORM LAYOUT */
+
+.form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  gap: 17px;
 }
 
-.contact-item {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 25px;
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 19px;
 }
 
-.contact-item h3 {
-  color: var(--navy);
-  margin-bottom: 12px;
-}
-
-.contact-item p {
-  color: var(--muted);
+.form-group label {
+  color: #29283d;
   font-size: 13px;
-  margin-bottom: 6px;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
-/* FOOTER */
+.form-group label span {
+  color: #c65c52;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #d6d6df;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #29283d;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input,
+.form-group select {
+  min-height: 47px;
+}
+
+.form-group textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a1a1ad;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #655ca2;
+  box-shadow: 0 0 0 3px rgba(48,44,103,0.08);
+}
+
+
+/* FORM BUTTON */
+
+.enquiry-submit {
+  min-width: 165px;
+  padding: 13px 22px;
+  background: var(--purple);
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  transition: all 0.25s ease;
+}
+
+.enquiry-submit:hover {
+  background: #d0a43c;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.enquiry-submit span {
+  font-size: 19px;
+}
+
+.form-note {
+  color: #92929d;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
 
 .footer {
   background: #17344f;
@@ -726,7 +1165,10 @@ button {
   margin-top: 8px;
 }
 
-/* TABLET RESPONSIVENESS */
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
 
 @media (max-width: 950px) {
 
@@ -745,7 +1187,7 @@ button {
     align-items: stretch;
     padding: 10px 20px;
     border: 1px solid var(--border);
-    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
   }
 
   .nav-links.show {
@@ -767,16 +1209,27 @@ button {
     margin: auto;
   }
 
-  .about-grid,
-  .venue-card {
+  .venue-layout {
     grid-template-columns: 1fr;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .enquiry-card {
+    padding: 28px 23px;
   }
 
 }
 
-/* MOBILE RESPONSIVENESS */
 
-@media (max-width: 600px) {
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
 
   .container {
     width: 92%;
@@ -857,27 +1310,24 @@ button {
     padding: 4px;
   }
 
-  .collaboration-heading h3 {
-    font-size: 19px;
-  }
-
-  .quick-grid,
-  .people-grid,
-  .registration-grid,
-  .contact-box {
-    grid-template-columns: 1fr;
-  }
-
   .section {
     padding: 50px 0;
   }
 
   .section-heading h2 {
-    font-size: 26px;
+    font-size: 27px;
   }
 
-  .programme-box,
-  .registration-box {
+  .participant-list {
+    grid-template-columns: 1fr;
+  }
+
+  .people-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .programme-box {
     padding: 20px;
   }
 
@@ -885,17 +1335,362 @@ button {
     gap: 12px;
   }
 
-  .detail-row {
+  .registration-box {
+    padding: 22px 15px;
+  }
+
+  .registration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .venue-map {
+    min-height: 320px;
+  }
+
+  .venue-map iframe {
+    min-height: 320px;
+  }
+
+  .contact-section {
+    padding: 55px 0 65px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .contact-left h2 {
+    font-size: 35px;
+  }
+
+  .contact-map {
+    height: 240px;
+  }
+
+  .enquiry-card {
+    padding: 30px 20px;
+  }
+
+  .enquiry-card h3 {
+    font-size: 21px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .enquiry-submit {
+    width: 100%;
+  }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+  .institution-logo {
+    flex-basis: 75px;
+  }
+
+  .institution-logo img {
+    max-width: 72px;
+  }
+
+  .main-title {
+    font-size: 26px;
+  }
+
+  .subtitle-title {
+    font-size: 22px;
+  }
+
+}
+
+/* ==========================================
+   VENUE & ENQUIRY SECTION
+========================================== */
+
+.venue-contact-section {
+    padding: 85px 0;
+    background: #fafbfc;
+}
+
+/* SECTION HEADING */
+
+.venue-contact-section .section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-label {
+    color: #b58a35;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.venue-contact-section .section-heading h2 {
+    color: var(--navy);
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.venue-contact-section .section-heading p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* VENUE LAYOUT */
+
+.venue-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+
+/* VENUE DETAILS */
+
+.venue-details {
+    padding: 30px;
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(20,45,75,0.05);
+}
+
+.venue-details > .venue-icon {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.venue-details h3 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.venue-name {
+    color: #b58a35;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.venue-info {
+    display: flex;
     flex-direction: column;
-    gap: 4px;
-  }
+}
 
-  .detail-row strong {
-    text-align: left;
-  }
+.venue-info-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0f3;
+}
 
-  .venue-photo {
-    height: 190px;
-  }
+.venue-info-item strong {
+    display: block;
+    color: #7b8795;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.venue-info-item p {
+    color: var(--navy);
+    font-size: 14px;
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
+
+/* MAP BUTTON */
+
+.map-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 21px;
+    background: var(--navy);
+    color: white;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.map-button:hover {
+    background: #b58a35;
+    color: white;
+}
+
+
+/* MAP */
+
+.venue-map {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 8px 25px rgba(20,45,75,0.07);
+}
+
+.venue-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;
+    display: block;
+}
+
+
+/* ==========================================
+   ENQUIRY FORM
+========================================== */
+
+.enquiry-wrapper {
+    max-width: 850px;
+    margin: 65px auto 0;
+    padding: 38px 42px;
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-top: 4px solid #c69b42;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(20,45,75,0.06);
+}
+
+.enquiry-header {
+    margin-bottom: 28px;
+}
+
+.enquiry-header h3 {
+    color: var(--navy);
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.enquiry-header p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #8170a7;
+    box-shadow: 0 0 0 3px rgba(90,67,145,0.08);
+}
+
+.form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.enquiry-submit {
+    align-self: flex-start;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: var(--purple);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.enquiry-submit:hover {
+    background: #b58a35;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media(max-width: 768px) {
+
+    .venue-contact-section {
+        padding: 60px 0;
+    }
+
+    .venue-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .venue-details {
+        padding: 24px;
+    }
+
+    .venue-map {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .venue-map iframe {
+        min-height: 260px;
+    }
+
+    .enquiry-wrapper {
+        margin-top: 40px;
+        padding: 28px 22px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .enquiry-submit {
+        width: 100%;
+    }
 
 }
