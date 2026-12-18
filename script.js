@@ -6,8 +6,9 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
     // ======================================
-    // COPYRIGHT YEAR
+    // 1. AUTOMATIC COPYRIGHT YEAR
     // ======================================
 
     const year = document.getElementById("year");
@@ -18,18 +19,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // MOBILE NAVIGATION
+    // 2. MOBILE NAVIGATION
     // ======================================
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
-
     if (menuToggle && navLinks) {
 
-        // OPEN AND CLOSE MENU
+        function closeMenu() {
 
-        menuToggle.addEventListener("click", function () {
+            navLinks.classList.remove("show");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuToggle.textContent = "☰ Menu";
+
+        }
+
+
+        function openOrCloseMenu() {
 
             const isOpen = navLinks.classList.toggle("show");
 
@@ -42,30 +54,27 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? "✕ Close"
                 : "☰ Menu";
 
-        });
+        }
 
 
-        // CLOSE MENU AFTER CLICKING A LINK
+        // Toggle navigation menu
+
+        menuToggle.addEventListener(
+            "click",
+            openOrCloseMenu
+        );
+
+
+        // Close after selecting a navigation link
 
         navLinks.querySelectorAll("a").forEach(function (link) {
 
-            link.addEventListener("click", function () {
-
-                navLinks.classList.remove("show");
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                menuToggle.textContent = "☰ Menu";
-
-            });
+            link.addEventListener("click", closeMenu);
 
         });
 
 
-        // CLOSE MENU WHEN CLICKING OUTSIDE
+        // Close when clicking outside
 
         document.addEventListener("click", function (event) {
 
@@ -76,16 +85,29 @@ document.addEventListener("DOMContentLoaded", function () {
                 menuToggle.contains(event.target);
 
             if (!clickedInsideMenu && !clickedToggle) {
+                closeMenu();
+            }
 
-                navLinks.classList.remove("show");
+        });
 
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
 
-                menuToggle.textContent = "☰ Menu";
+        // Close menu when Escape is pressed
 
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+
+        });
+
+
+        // Close menu when window is resized to desktop
+
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 768) {
+                closeMenu();
             }
 
         });
@@ -94,38 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // SMOOTH SCROLLING
-    // ======================================
-
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-
-        link.addEventListener("click", function (event) {
-
-            const targetId = this.getAttribute("href");
-
-            const target = document.querySelector(targetId);
-
-            if (target) {
-
-                event.preventDefault();
-
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
-                // Update URL hash without jumping again
-                history.replaceState(null, "", targetId);
-
-            }
-
-        });
-
-    });
-
-
-    // ======================================
-    // ENQUIRY FORM BASIC VALIDATION
+    // 3. ENQUIRY FORM VALIDATION
     // ======================================
 
     const enquiryForm = document.getElementById("enquiryForm");
@@ -140,10 +131,45 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 enquiryForm.reportValidity();
 
+                return;
+
             }
+
+            const submitButton =
+                enquiryForm.querySelector('button[type="submit"]');
+
+            if (submitButton) {
+
+                submitButton.disabled = true;
+
+                submitButton.innerHTML = "Submitting...";
+
+            }
+
+            // The browser submits the form to Formspree.
+            // Do not prevent the normal form submission.
 
         });
 
     }
+
+
+    // ======================================
+    // 4. IMAGE ERROR HANDLING
+    // ======================================
+
+    document.querySelectorAll("img").forEach(function (img) {
+
+        img.addEventListener("error", function () {
+
+            console.warn(
+                "Image could not be loaded:",
+                img.getAttribute("src")
+            );
+
+        });
+
+    });
+
 
 });
