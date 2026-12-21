@@ -1,8 +1,10 @@
 
 /* ==========================================
    SPARC INTERNATIONAL WORKSHOP
-   COMPLETE CSS
+   COMPLETE WEBSITE STYLESHEET
 ========================================== */
+
+/* GLOBAL SETTINGS */
 
 :root {
     --navy: #17365b;
@@ -158,37 +160,41 @@ a {
 
 .hero-inner {
     display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: 38px;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 30px;
     align-items: center;
 }
 
 .hero-text {
-    max-width: 650px;
+    min-width: 0;
 }
 
+/* MAIN TITLE */
+
 .workshop-title {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    display: block;
     margin-bottom: 18px;
+    line-height: 1.3;
 }
 
 .main-title {
     display: block;
-    font-size: clamp(30px, 3.2vw, 43px);
+    white-space: nowrap;
+    font-size: clamp(25px, 2.55vw, 36px);
     font-weight: 800;
     color: var(--navy);
-    line-height: 1.25;
-    letter-spacing: 0.2px;
+    line-height: 1.35;
+    letter-spacing: -0.8px;
 }
 
 .subtitle-title {
     display: block;
-    font-size: clamp(27px, 3vw, 37px);
+    white-space: nowrap;
+    font-size: clamp(23px, 2.25vw, 32px);
     font-weight: 700;
     color: #bd891c;
-    line-height: 1.35;
+    line-height: 1.4;
+    margin-top: 12px;
 }
 
 .gold-line {
@@ -206,7 +212,7 @@ a {
 }
 
 .location {
-    color: var(--text);
+    color: #202832;
     font-size: 16px;
     margin-bottom: 18px;
 }
@@ -267,7 +273,7 @@ a {
 
 
 /* ==========================================
-   ACADEMIC COLLABORATORS
+   ACADEMIC PARTNERS
 ========================================== */
 
 .collaboration-panel {
@@ -391,7 +397,7 @@ a {
 
 .section-heading p {
     color: #252525;
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.7;
 }
 
@@ -441,7 +447,7 @@ a {
 
 
 /* ==========================================
-   PARTICIPANTS
+   WHO CAN PARTICIPATE
 ========================================== */
 
 .participant-list {
@@ -457,42 +463,95 @@ a {
     border-left: 4px solid var(--gold);
     border-radius: 5px;
     color: #171717;
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 600;
     line-height: 1.6;
 }
 
 
 /* ==========================================
-   ORGANIZERS AND SPEAKERS
+   ORGANIZING COMMITTEE AND SPEAKERS
 ========================================== */
 
-.announcement-card {
-    max-width: 850px;
+.people-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1100px;
     margin: auto;
-    padding: 38px 30px;
-    text-align: center;
+}
+
+.person-card {
     background: white;
     border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 6px 22px rgba(23, 61, 99, 0.045);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(23, 61, 99, 0.045);
+    transition: 0.25s ease;
 }
 
-.announcement-card h3 {
-    font-size: 23px;
+.person-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(23, 61, 99, 0.10);
+}
+
+/* PROFILE PHOTOGRAPHS */
+
+.person-photo {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+    background: #edf3f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.person-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Empty photograph placeholder */
+
+.person-photo.photo-placeholder::after {
+    content: "PHOTO";
     color: var(--navy);
-    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-.announcement-card p {
-    color: #202020;
-    font-size: 17px;
-    line-height: 1.8;
+.person-card h3 {
+    font-size: 19px;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.person-card .person-role {
+    color: #a67524;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.person-card .person-institution {
+    color: #354352;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 
 /* ==========================================
-   PROGRAMME
+   WORKSHOP PROGRAMME
 ========================================== */
 
 .programme-box {
@@ -580,7 +639,7 @@ a {
 
 
 /* ==========================================
-   VENUE SECTION
+   VENUE
 ========================================== */
 
 .venue-section {
@@ -605,9 +664,6 @@ a {
     margin-top: 15px;
 }
 
-
-/* VENUE TWO-COLUMN LAYOUT */
-
 .venue-layout {
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
@@ -615,11 +671,8 @@ a {
     align-items: stretch;
 }
 
-
-/* VENUE INFORMATION CARD */
-
 .venue-details {
-    background: #ffffff;
+    background: white;
     border: 1px solid #e3e8ee;
     border-radius: 12px;
     padding: 36px;
@@ -627,9 +680,6 @@ a {
     display: flex;
     flex-direction: column;
 }
-
-
-/* VENUE CARD HEADING */
 
 .venue-card-heading {
     display: flex;
@@ -666,9 +716,6 @@ a {
     font-weight: 700;
     line-height: 1.4;
 }
-
-
-/* VENUE DETAILS ROWS */
 
 .venue-info-list {
     width: 100%;
@@ -751,9 +798,6 @@ a {
     border: none;
 }
 
-
-/* MAP LABEL */
-
 .map-top-label {
     position: absolute;
     top: 17px;
@@ -819,30 +863,26 @@ a {
    TABLET RESPONSIVENESS
 ========================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
 
     .hero-inner {
         grid-template-columns: 1fr;
     }
 
     .hero-text {
-        max-width: 800px;
+        max-width: 850px;
         margin: auto;
-        text-align: center;
-    }
-
-    .gold-line {
-        margin: 20px auto;
-    }
-
-    .hero-buttons {
-        justify-content: center;
     }
 
     .collaboration-panel {
         max-width: 850px;
         width: 100%;
         margin: auto;
+    }
+
+    .main-title,
+    .subtitle-title {
+        white-space: normal;
     }
 
 }
@@ -916,17 +956,29 @@ a {
         padding: 45px 0;
     }
 
+    .hero-text {
+        text-align: center;
+    }
+
     .main-title {
         font-size: 30px;
     }
 
     .subtitle-title {
-        font-size: 29px;
+        font-size: 27px;
+    }
+
+    .gold-line {
+        margin: 20px auto;
     }
 
     .hero-description {
         font-size: 16px;
         text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
     }
 
 
@@ -968,6 +1020,9 @@ a {
         font-size: 16px;
     }
 
+
+    /* ABOUT */
+
     .about-content {
         grid-template-columns: 1fr;
     }
@@ -992,14 +1047,24 @@ a {
     }
 
 
-    /* ANNOUNCEMENTS */
+    /* PEOPLE CARDS */
 
-    .announcement-card {
-        padding: 28px 20px;
+    .people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
     }
 
-    .announcement-card p {
-        font-size: 16px;
+    .person-card {
+        padding: 22px 14px;
+    }
+
+    .person-photo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .person-card h3 {
+        font-size: 17px;
     }
 
 
@@ -1083,13 +1148,19 @@ a {
         height: 27px;
     }
 
+
+    /* TITLE */
+
     .main-title {
         font-size: 25px;
     }
 
     .subtitle-title {
-        font-size: 25px;
+        font-size: 23px;
     }
+
+
+    /* COLLABORATORS */
 
     .collaboration-panel {
         padding: 18px 8px;
@@ -1111,6 +1182,9 @@ a {
         font-size: 9px;
     }
 
+
+    /* GENERAL */
+
     .section-heading h2 {
         font-size: 26px;
     }
@@ -1129,6 +1203,21 @@ a {
         padding: 14px;
     }
 
+
+    /* PEOPLE */
+
+    .people-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .person-photo {
+        width: 135px;
+        height: 135px;
+    }
+
+
+    /* PROGRAMME */
+
     .programme-box {
         padding: 17px;
     }
@@ -1141,6 +1230,9 @@ a {
         padding: 10px;
         font-size: 10px;
     }
+
+
+    /* VENUE */
 
     .venue-details {
         padding: 20px;
@@ -1172,6 +1264,9 @@ a {
         font-size: 12px;
         padding: 12px 14px;
     }
+
+
+    /* FOOTER */
 
     .footer h3 {
         font-size: 17px;
