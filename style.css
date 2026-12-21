@@ -1,1031 +1,1180 @@
 
 /* ==========================================
    SPARC INTERNATIONAL WORKSHOP
-   OFFICIAL WEBSITE STYLESHEET
+   COMPLETE CSS
 ========================================== */
 
 :root {
-  --navy: #173d63;
-  --blue: #28618e;
-  --gold: #d9ad48;
-  --light-blue: #edf3f9;
-  --light-grey: #f5f7f9;
-  --border: #e0e7ee;
-  --text: #354352;
-  --muted: #697786;
-  --white: #ffffff;
+    --navy: #17365b;
+    --blue: #285b87;
+    --gold: #d9ad48;
+    --light-blue: #edf3f9;
+    --light-grey: #f5f7f9;
+    --border: #e1e7ed;
+    --text: #202832;
+    --white: #ffffff;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 75px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--text);
-  background: var(--white);
-  line-height: 1.7;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text);
+    background: var(--white);
 }
 
 img {
-  max-width: 100%;
-  display: block;
+    display: block;
+    max-width: 100%;
 }
 
 a {
-  text-decoration: none;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
+    text-decoration: none;
 }
 
 .container {
-  width: 91%;
-  max-width: 1200px;
-  margin: auto;
+    width: 91%;
+    max-width: 1200px;
+    margin: auto;
 }
+
 
 /* ==========================================
    INSTITUTIONAL HEADER
 ========================================== */
 
 .header {
-  background: white;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
+    background: white;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .institutional-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 85px;
 }
 
 .institution-logo {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .institution-logo img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 70px;
-  object-fit: contain;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 70px;
+    object-fit: contain;
 }
 
 .logo-divider {
-  width: 1px;
-  height: 48px;
-  background: #d9e0e7;
-  flex-shrink: 0;
+    width: 1px;
+    height: 48px;
+    background: #d9e0e7;
+    flex-shrink: 0;
 }
+
 
 /* ==========================================
    NAVIGATION
 ========================================== */
 
 .navbar {
-  background: var(--light-blue);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+    background: var(--light-blue);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .nav-inner {
-  position: relative;
+    position: relative;
 }
 
 .nav-links {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
 }
 
 .nav-links a {
-  display: block;
-  padding: 13px 8px;
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 700;
-  transition: 0.2s;
+    display: block;
+    padding: 13px 9px;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.2s;
 }
 
 .nav-links a:hover {
-  color: #a16e24;
-  background: white;
+    color: #a16e24;
+    background: white;
 }
 
 .menu-toggle {
-  display: none;
-  padding: 12px 0;
-  background: none;
-  border: none;
-  color: var(--navy);
-  font-weight: 700;
-  cursor: pointer;
+    display: none;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    color: var(--navy);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
 }
+
 
 /* ==========================================
    HERO SECTION
 ========================================== */
 
 .hero {
-  background: linear-gradient(120deg, #f8fafc, #edf3f9);
-  padding: 65px 0;
-  border-bottom: 1px solid var(--border);
+    background: linear-gradient(
+        120deg,
+        #f8fafc,
+        #edf3f9
+    );
+    padding: 65px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .hero-inner {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 38px;
-  align-items: center;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 38px;
+    align-items: center;
 }
 
 .hero-text {
-  max-width: 570px;
-}
-
-.event-tag {
-  display: inline-block;
-  color: #a67524;
-  background: #fff3dd;
-  padding: 5px 11px;
-  border-radius: 3px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  margin-bottom: 18px;
+    max-width: 650px;
 }
 
 .workshop-title {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  line-height: 1.2;
-  margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
 }
 
 .main-title {
-  font-size: clamp(42px, 5vw, 62px);
-  font-weight: 800;
-  color: var(--navy);
-  letter-spacing: 1px;
-  line-height: 1.1;
-}
-
-.workshop-line {
-  font-size: clamp(19px, 2.3vw, 27px);
-  font-weight: 800;
-  color: var(--navy);
-  line-height: 1.35;
+    display: block;
+    font-size: clamp(30px, 3.2vw, 43px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.25;
+    letter-spacing: 0.2px;
 }
 
 .subtitle-title {
-  font-size: clamp(25px, 3vw, 36px);
-  font-weight: 700;
-  color: #c18c19;
-  line-height: 1.3;
+    display: block;
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 700;
+    color: #bd891c;
+    line-height: 1.35;
 }
 
 .gold-line {
-  width: 65px;
-  height: 4px;
-  background: var(--gold);
-  margin: 20px 0;
+    width: 65px;
+    height: 4px;
+    background: var(--gold);
+    margin: 20px 0;
 }
 
 .hero-text h2 {
-  font-size: 21px;
-  color: var(--blue);
-  margin-bottom: 5px;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 5px;
+    line-height: 1.5;
 }
 
 .location {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 18px;
+    color: var(--text);
+    font-size: 16px;
+    margin-bottom: 18px;
 }
 
 .hero-description {
-  color: #566574;
-  font-size: 14px;
-  line-height: 1.9;
-  margin-bottom: 15px;
+    color: #171717;
+    font-size: 18px;
+    line-height: 1.9;
 }
 
-/* HERO BUTTONS */
+.hero-description p {
+    margin-bottom: 16px;
+}
 
 .hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 25px;
 }
 
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
 .btn {
-  display: inline-block;
-  padding: 11px 22px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-  transition: 0.25s;
+    display: inline-block;
+    padding: 12px 23px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    transition: 0.25s;
 }
 
 .btn-primary {
-  background: var(--navy);
-  color: white;
+    background: var(--navy);
+    color: white;
 }
 
 .btn-primary:hover {
-  background: var(--blue);
-  transform: translateY(-2px);
+    background: var(--blue);
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
-  color: var(--navy);
-  background: white;
-  border-color: var(--navy);
+    color: var(--navy);
+    background: white;
+    border-color: var(--navy);
 }
 
 .btn-secondary:hover {
-  background: var(--light-blue);
-  transform: translateY(-2px);
+    background: var(--light-blue);
+    transform: translateY(-2px);
 }
+
 
 /* ==========================================
    ACADEMIC COLLABORATORS
 ========================================== */
 
 .collaboration-panel {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 25px 17px;
-  box-shadow: 0 10px 35px rgba(23,61,99,0.07);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 16px;
+    box-shadow: 0 10px 35px rgba(23, 61, 99, 0.07);
 }
 
 .collaboration-heading {
-  text-align: center;
-  margin-bottom: 22px;
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 .collaboration-heading span {
-  color: #a67524;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+    color: #a67524;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
 }
 
 .collaboration-heading h3 {
-  color: var(--navy);
-  font-size: 22px;
-  margin-top: 4px;
+    font-size: 23px;
+    color: var(--navy);
+    margin-top: 5px;
 }
 
 .heading-line {
-  width: 55px;
-  height: 3px;
-  background: var(--gold);
-  margin: 12px auto;
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px auto;
 }
 
 .collaboration-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
 }
 
 .collaboration-card {
-  min-width: 0;
-  text-align: center;
-  padding: 9px 6px;
-  border: 1px solid #e5eaf0;
-  background: #f8fafc;
-  border-radius: 8px;
-  transition: 0.25s;
+    min-width: 0;
+    text-align: center;
+    padding: 9px 6px;
+    border: 1px solid #e5eaf0;
+    background: #f8fafc;
+    border-radius: 8px;
+    transition: 0.25s;
 }
 
 .collaboration-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold);
-  box-shadow: 0 7px 18px rgba(23,61,99,0.08);
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 7px 18px rgba(23, 61, 99, 0.08);
 }
 
 .collaboration-image {
-  width: 100%;
-  height: 110px;
-  overflow: hidden;
-  border-radius: 6px;
-  margin-bottom: 11px;
-  background: #e5edf5;
+    width: 100%;
+    height: 115px;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    background: #e5edf5;
 }
 
 .collaboration-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
 }
 
 .collaboration-card:hover img {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
 
 .collaboration-card h4 {
-  color: var(--navy);
-  font-size: 12px;
-  line-height: 1.45;
-  margin-bottom: 5px;
+    color: var(--navy);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 5px;
 }
 
 .collaboration-card p {
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 4px;
+    color: var(--text);
+    font-size: 12px;
 }
+
 
 /* ==========================================
    GENERAL SECTIONS
 ========================================== */
 
 .section {
-  padding: 70px 0;
+    padding: 75px 0;
 }
 
 .grey-bg {
-  background: var(--light-grey);
+    background: var(--light-grey);
 }
 
 .section-heading {
-  text-align: center;
-  margin-bottom: 40px;
+    text-align: center;
+    margin-bottom: 42px;
 }
 
-.section-heading span {
-  color: #a67524;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
+.section-heading > span {
+    color: #a67524;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
 .section-heading h2 {
-  color: var(--navy);
-  font-size: 31px;
-  margin: 6px 0;
+    color: var(--navy);
+    font-size: 35px;
+    line-height: 1.4;
+    margin: 7px 0;
 }
 
 .section-heading p {
-  color: var(--muted);
-  font-size: 14px;
+    color: #252525;
+    font-size: 17px;
+    line-height: 1.7;
 }
 
+
 /* ==========================================
-   ABOUT THE WORKSHOP
+   ABOUT SECTION
 ========================================== */
 
 .about-content {
-  width: 100%;
-  max-width: 1050px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1.5fr 0.8fr;
-  gap: 25px;
-  align-items: stretch;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 28px;
+    align-items: stretch;
 }
 
 .about-card,
 .participation-card {
-  padding: 30px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: white;
-  box-shadow: 0 6px 22px rgba(23,61,99,0.045);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 6px 22px rgba(23, 61, 99, 0.045);
 }
 
 .about-card h3,
 .participation-card h3 {
-  color: var(--navy);
-  font-size: 22px;
-  margin-bottom: 17px;
+    color: var(--navy);
+    font-size: 25px;
+    margin-bottom: 22px;
+    line-height: 1.4;
 }
 
 .about-card p {
-  color: #566574;
-  font-size: 14px;
-  line-height: 1.95;
-  margin-bottom: 17px;
-  text-align: justify;
+    color: #171717;
+    font-size: 18px;
+    line-height: 1.95;
+    margin-bottom: 20px;
+    text-align: justify;
 }
 
 .about-card p:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
+
+/* ==========================================
+   PARTICIPANTS
+========================================== */
+
 .participant-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .participant-list li {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 13px;
-  border-radius: 6px;
-  background: var(--light-blue);
-  color: var(--navy);
-  font-size: 15px;
-  font-weight: 700;
+    padding: 17px 20px;
+    background: #f5f8fb;
+    border-left: 4px solid var(--gold);
+    border-radius: 5px;
+    color: #171717;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.6;
 }
 
-.participant-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--navy);
-  color: white;
-  font-size: 11px;
-}
 
 /* ==========================================
    ORGANIZERS AND SPEAKERS
 ========================================== */
 
-.people-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+.announcement-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 38px 30px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(23, 61, 99, 0.045);
 }
 
-.person-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 22px;
-  text-align: center;
-  box-shadow: 0 5px 18px rgba(0,0,0,0.035);
-  transition: 0.25s;
+.announcement-card h3 {
+    font-size: 23px;
+    color: var(--navy);
+    margin-bottom: 12px;
 }
 
-.person-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold);
+.announcement-card p {
+    color: #202020;
+    font-size: 17px;
+    line-height: 1.8;
 }
 
-.person-photo {
-  height: 170px;
-  background: var(--light-blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-  border-radius: 6px;
-  margin-bottom: 17px;
-}
-
-.person-card h3 {
-  color: var(--navy);
-  font-size: 17px;
-  margin-bottom: 7px;
-}
-
-.person-card p {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.person-role {
-  color: #a67524 !important;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
 
 /* ==========================================
-   WORKSHOP PROGRAMME
+   PROGRAMME
 ========================================== */
 
 .programme-box {
-  max-width: 850px;
-  margin: auto;
-  background: white;
-  padding: 30px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
 }
 
 .programme-day {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .day-label {
-  background: var(--navy);
-  color: white;
-  border-radius: 5px;
-  padding: 12px 17px;
-  font-size: 12px;
-  font-weight: 700;
-  flex-shrink: 0;
+    background: var(--navy);
+    color: white;
+    border-radius: 5px;
+    padding: 13px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
 }
 
 .programme-day h3 {
-  color: var(--navy);
-  font-size: 18px;
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 5px;
 }
 
 .programme-day p,
 .programme-note {
-  color: var(--muted);
-  font-size: 13px;
+    color: #202020;
+    font-size: 16px;
 }
 
 .programme-note {
-  margin-top: 20px;
-  text-align: center;
+    margin-top: 22px;
+    text-align: center;
 }
+
 
 /* ==========================================
    REGISTRATION
 ========================================== */
 
 .registration-section {
-  background: white;
-  padding-bottom: 65px;
+    background: white;
 }
 
 .registration-section .section-heading {
-  margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 .registration-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .register-button {
-  min-width: 185px;
-  padding: 14px 27px;
-  font-size: 15px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  border-radius: 4px;
+    min-width: 195px;
+    padding: 15px 28px;
+    font-size: 17px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 4px;
 }
 
-.register-arrow {
-  font-size: 19px;
-  transition: transform 0.2s;
+.register-button span {
+    font-size: 21px;
+    transition: transform 0.2s;
 }
 
-.register-button:hover .register-arrow {
-  transform: translateX(4px);
+.register-button:hover span {
+    transform: translateX(5px);
 }
+
 
 /* ==========================================
-   WORKSHOP VENUE
+   VENUE SECTION
 ========================================== */
 
 .venue-section {
-  background: #f8fafc;
+    background: #f7f9fc;
+    padding: 85px 0;
 }
+
+.venue-heading {
+    margin-bottom: 48px;
+}
+
+.venue-heading h2 {
+    color: var(--navy);
+    font-size: 38px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.venue-heading p {
+    color: #333f4b;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+
+/* VENUE TWO-COLUMN LAYOUT */
 
 .venue-layout {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 30px;
-  align-items: stretch;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: stretch;
 }
+
+
+/* VENUE INFORMATION CARD */
 
 .venue-details {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+    background: #ffffff;
+    border: 1px solid #e3e8ee;
+    border-radius: 12px;
+    padding: 36px;
+    box-shadow: 0 8px 28px rgba(23, 54, 91, 0.045);
+    display: flex;
+    flex-direction: column;
 }
 
-/* FIXED HORIZONTAL ALIGNMENT */
+
+/* VENUE CARD HEADING */
+
+.venue-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.venue-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #edf3f9;
+    color: var(--navy);
+    font-size: 29px;
+}
+
+.venue-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #a47b2d;
+    margin-bottom: 3px;
+}
+
+.venue-card-heading h3 {
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+/* VENUE DETAILS ROWS */
 
 .venue-info-list {
-  width: 100%;
+    width: 100%;
 }
 
 .venue-info-row {
-  display: grid;
-  grid-template-columns: 105px minmax(0, 1fr);
-  gap: 15px;
-  align-items: start;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 19px 0;
+    border-bottom: 1px solid #e9edf1;
 }
 
 .venue-info-row:first-child {
-  padding-top: 0;
+    border-top: 1px solid #e9edf1;
 }
 
-.venue-info-row:last-child {
-  border-bottom: none;
+.venue-info-label {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.7;
 }
 
-.venue-info-row strong {
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.7;
+.venue-info-value {
+    color: #202b37;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
 }
 
-.venue-info-row span {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
+
+/* GOOGLE MAP BUTTON */
 
 .map-button {
-  display: inline-block;
-  align-self: flex-start;
-  margin-top: 20px;
-  padding: 11px 17px;
-  background: var(--navy);
-  color: white;
-  border-radius: 5px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: 0.2s;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-start;
+    gap: 15px;
+    margin-top: 28px;
+    padding: 13px 20px;
+    border-radius: 5px;
+    background: var(--navy);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.25s ease;
 }
 
 .map-button:hover {
-  background: var(--blue);
-  transform: translateY(-2px);
+    background: var(--blue);
+    transform: translateY(-2px);
 }
 
-/* GOOGLE MAP */
-
-.venue-map {
-  min-height: 380px;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: #e5edf5;
+.map-arrow {
+    font-size: 19px;
 }
 
-.venue-map iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 380px;
-  border: 0;
+
+/* MAP CARD */
+
+.venue-map-wrapper {
+    position: relative;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #e1e7ed;
+    background: #eaf0f5;
+    box-shadow: 0 8px 28px rgba(23, 54, 91, 0.06);
 }
+
+.venue-map-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    border: none;
+}
+
+
+/* MAP LABEL */
+
+.map-top-label {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.map-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
 
 /* ==========================================
    FOOTER
 ========================================== */
 
 .footer {
-  background: #102d49;
-  color: white;
-  text-align: center;
-  padding: 42px 0;
+    background: #102d49;
+    color: white;
+    text-align: center;
+    padding: 45px 0;
 }
 
 .footer h3 {
-  font-size: 19px;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
+    font-size: 21px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
 }
 
 .footer p {
-  font-size: 13px;
-  color: #d5e0eb;
-  margin: 5px 0;
+    font-size: 15px;
+    color: white;
+    margin: 6px 0;
 }
 
 .footer-line {
-  width: 65px;
-  height: 2px;
-  background: var(--gold);
-  margin: 22px auto;
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 22px auto;
 }
 
 .footer-note {
-  font-size: 11px !important;
-  opacity: 0.8;
+    font-size: 13px !important;
+    opacity: 0.85;
 }
 
+
 /* ==========================================
-   RESPONSIVE DESIGN - TABLETS
+   TABLET RESPONSIVENESS
 ========================================== */
 
 @media (max-width: 1000px) {
 
-  .hero-inner {
-    grid-template-columns: 1fr;
-  }
+    .hero-inner {
+        grid-template-columns: 1fr;
+    }
 
-  .hero-text {
-    max-width: 750px;
-    margin: auto;
-    text-align: center;
-  }
+    .hero-text {
+        max-width: 800px;
+        margin: auto;
+        text-align: center;
+    }
 
-  .gold-line {
-    margin: 20px auto;
-  }
+    .gold-line {
+        margin: 20px auto;
+    }
 
-  .hero-buttons {
-    justify-content: center;
-  }
+    .hero-buttons {
+        justify-content: center;
+    }
 
-  .collaboration-panel {
-    max-width: 850px;
-    width: 100%;
-    margin: auto;
-  }
+    .collaboration-panel {
+        max-width: 850px;
+        width: 100%;
+        margin: auto;
+    }
 
 }
 
+
 /* ==========================================
-   RESPONSIVE DESIGN - MOBILE
+   MOBILE RESPONSIVENESS
 ========================================== */
 
 @media (max-width: 768px) {
 
-  .container {
-    width: 92%;
-  }
+    .container {
+        width: 92%;
+    }
 
-  .header {
-    padding: 8px 0;
-  }
+    .header {
+        padding: 8px 0;
+    }
 
-  .institutional-header {
-    gap: 5px;
-    min-height: 58px;
-  }
+    .institutional-header {
+        gap: 5px;
+        min-height: 58px;
+    }
 
-  .institution-logo {
-    height: 55px;
-  }
+    .institution-logo {
+        height: 55px;
+    }
 
-  .institution-logo img {
-    max-height: 48px;
-    max-width: 100%;
-  }
+    .institution-logo img {
+        max-height: 48px;
+    }
 
-  .logo-divider {
-    height: 32px;
-  }
+    .logo-divider {
+        height: 32px;
+    }
 
-  /* MOBILE MENU */
 
-  .menu-toggle {
-    display: block;
-  }
+    /* MOBILE MENU */
 
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    background: white;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    padding: 10px 15px;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-  }
+    .menu-toggle {
+        display: block;
+    }
 
-  .nav-links.show {
-    display: flex;
-  }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        background: white;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 10px 15px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
 
-  .nav-links a {
-    padding: 11px;
-    border-bottom: 1px solid var(--border);
-  }
+    .nav-links.show {
+        display: flex;
+    }
 
-  /* HERO */
+    .nav-links a {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        font-size: 15px;
+    }
 
-  .hero {
-    padding: 45px 0;
-  }
 
-  .main-title {
-    font-size: 43px;
-  }
+    /* HERO */
 
-  .workshop-line {
-    font-size: 20px;
-  }
+    .hero {
+        padding: 45px 0;
+    }
 
-  .subtitle-title {
-    font-size: 29px;
-  }
+    .main-title {
+        font-size: 30px;
+    }
 
-  /* COLLABORATORS */
+    .subtitle-title {
+        font-size: 29px;
+    }
 
-  .collaboration-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
-  }
+    .hero-description {
+        font-size: 16px;
+        text-align: center;
+    }
 
-  .collaboration-card {
-    padding: 7px 4px;
-  }
 
-  .collaboration-image {
-    height: 90px;
-  }
+    /* COLLABORATORS */
 
-  .collaboration-card h4 {
-    font-size: 10px;
-  }
+    .collaboration-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
 
-  .collaboration-card p {
-    font-size: 10px;
-  }
+    .collaboration-card {
+        padding: 7px 4px;
+    }
 
-  /* SECTIONS */
+    .collaboration-image {
+        height: 90px;
+    }
 
-  .section {
-    padding: 50px 0;
-  }
+    .collaboration-card h4 {
+        font-size: 11px;
+    }
 
-  .section-heading h2 {
-    font-size: 26px;
-  }
+    .collaboration-card p {
+        font-size: 10px;
+    }
 
-  .about-content {
-    grid-template-columns: 1fr;
-  }
 
-  .about-card,
-  .participation-card {
-    padding: 23px;
-  }
+    /* GENERAL SECTIONS */
 
-  .about-card p {
-    text-align: left;
-  }
+    .section {
+        padding: 55px 0;
+    }
 
-  /* PEOPLE */
+    .section-heading h2 {
+        font-size: 29px;
+    }
 
-  .people-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
+    .section-heading p {
+        font-size: 16px;
+    }
 
-  .person-photo {
-    height: 135px;
-  }
+    .about-content {
+        grid-template-columns: 1fr;
+    }
 
-  /* VENUE */
+    .about-card,
+    .participation-card {
+        padding: 25px;
+    }
 
-  .venue-layout {
-    grid-template-columns: 1fr;
-  }
+    .about-card h3,
+    .participation-card h3 {
+        font-size: 23px;
+    }
 
-  .venue-details {
-    padding: 25px;
-  }
+    .about-card p {
+        font-size: 16px;
+        text-align: left;
+    }
 
-  .venue-map,
-  .venue-map iframe {
-    min-height: 320px;
-  }
+    .participant-list li {
+        font-size: 17px;
+    }
+
+
+    /* ANNOUNCEMENTS */
+
+    .announcement-card {
+        padding: 28px 20px;
+    }
+
+    .announcement-card p {
+        font-size: 16px;
+    }
+
+
+    /* PROGRAMME */
+
+    .programme-box {
+        padding: 22px;
+    }
+
+    .programme-day {
+        gap: 15px;
+    }
+
+    .programme-day h3 {
+        font-size: 19px;
+    }
+
+    .programme-day p {
+        font-size: 15px;
+    }
+
+
+    /* VENUE */
+
+    .venue-section {
+        padding: 55px 0;
+    }
+
+    .venue-heading {
+        margin-bottom: 30px;
+    }
+
+    .venue-heading h2 {
+        font-size: 31px;
+    }
+
+    .venue-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .venue-details {
+        padding: 25px;
+    }
+
+    .venue-info-row {
+        grid-template-columns: 95px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .venue-map-wrapper {
+        min-height: 340px;
+    }
+
+    .venue-map-wrapper iframe {
+        min-height: 340px;
+    }
 
 }
 
+
 /* ==========================================
-   RESPONSIVE DESIGN - SMALL MOBILE
+   SMALL MOBILE
 ========================================== */
 
 @media (max-width: 480px) {
 
-  .institutional-header {
-    gap: 3px;
-  }
+    .institutional-header {
+        gap: 3px;
+    }
 
-  .institution-logo {
-    height: 43px;
-  }
+    .institution-logo {
+        height: 43px;
+    }
 
-  .institution-logo img {
-    max-height: 38px;
-  }
+    .institution-logo img {
+        max-height: 38px;
+    }
 
-  .logo-divider {
-    height: 27px;
-  }
+    .logo-divider {
+        height: 27px;
+    }
 
-  .main-title {
-    font-size: 37px;
-  }
+    .main-title {
+        font-size: 25px;
+    }
 
-  .workshop-line {
-    font-size: 17px;
-  }
+    .subtitle-title {
+        font-size: 25px;
+    }
 
-  .subtitle-title {
-    font-size: 25px;
-  }
+    .collaboration-panel {
+        padding: 18px 8px;
+    }
 
-  .hero-description {
-    font-size: 13px;
-  }
+    .collaboration-grid {
+        gap: 5px;
+    }
 
-  .collaboration-panel {
-    padding: 18px 8px;
-  }
+    .collaboration-image {
+        height: 70px;
+    }
 
-  .collaboration-grid {
-    gap: 5px;
-  }
+    .collaboration-card h4 {
+        font-size: 9px;
+    }
 
-  .collaboration-image {
-    height: 70px;
-  }
+    .collaboration-card p {
+        font-size: 9px;
+    }
 
-  .collaboration-card h4 {
-    font-size: 9px;
-  }
+    .section-heading h2 {
+        font-size: 26px;
+    }
 
-  .collaboration-card p {
-    font-size: 9px;
-  }
+    .about-card,
+    .participation-card {
+        padding: 20px;
+    }
 
-  .people-grid {
-    grid-template-columns: 1fr;
-  }
+    .about-card p {
+        font-size: 16px;
+    }
 
-  .programme-box {
-    padding: 18px;
-  }
+    .participant-list li {
+        font-size: 16px;
+        padding: 14px;
+    }
 
-  .programme-day {
-    gap: 12px;
-  }
+    .programme-box {
+        padding: 17px;
+    }
 
-  .day-label {
-    padding: 10px;
-    font-size: 10px;
-  }
+    .programme-day {
+        gap: 11px;
+    }
 
-  /* VENUE ALIGNMENT ON MOBILE */
+    .day-label {
+        padding: 10px;
+        font-size: 10px;
+    }
 
-  .venue-info-row {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 10px;
-    padding: 14px 0;
-  }
+    .venue-details {
+        padding: 20px;
+    }
 
-  .venue-info-row strong,
-  .venue-info-row span {
-    font-size: 12px;
-  }
+    .venue-card-heading h3 {
+        font-size: 19px;
+    }
 
-  .map-button {
-    font-size: 12px;
-  }
+    .venue-info-row {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 9px;
+    }
 
-  .footer h3 {
-    font-size: 16px;
-  }
+    .venue-info-label,
+    .venue-info-value {
+        font-size: 13px;
+    }
+
+    .venue-map-wrapper {
+        min-height: 300px;
+    }
+
+    .venue-map-wrapper iframe {
+        min-height: 300px;
+    }
+
+    .map-button {
+        font-size: 12px;
+        padding: 12px 14px;
+    }
+
+    .footer h3 {
+        font-size: 17px;
+    }
 
 }
