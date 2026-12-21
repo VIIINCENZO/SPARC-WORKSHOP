@@ -1,149 +1,118 @@
 
 /* ==========================================
    SPARC INTERNATIONAL WORKSHOP
-   COMPLETE WEBSITE JAVASCRIPT
+   WEBSITE JAVASCRIPT
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // ======================================
-    // COPYRIGHT YEAR
-    // ======================================
+  // AUTOMATIC COPYRIGHT YEAR
 
-    const year = document.getElementById("year");
+  const year = document.getElementById("year");
 
-    if (year) {
-        year.textContent = new Date().getFullYear();
-    }
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
 
-    // ======================================
-    // MOBILE NAVIGATION
-    // ======================================
+  // MOBILE NAVIGATION
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
 
+  if (menuToggle && navLinks) {
 
-    if (menuToggle && navLinks) {
+    // OPEN AND CLOSE MOBILE MENU
 
-        // OPEN AND CLOSE MENU
+    menuToggle.addEventListener("click", function () {
 
-        menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("show");
 
-            const isOpen = navLinks.classList.toggle("show");
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
 
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-
-            menuToggle.textContent = isOpen
-                ? "✕ Close"
-                : "☰ Menu";
-
-        });
-
-
-        // CLOSE MENU AFTER CLICKING A LINK
-
-        navLinks.querySelectorAll("a").forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                navLinks.classList.remove("show");
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                menuToggle.textContent = "☰ Menu";
-
-            });
-
-        });
-
-
-        // CLOSE MENU WHEN CLICKING OUTSIDE
-
-        document.addEventListener("click", function (event) {
-
-            const clickedInsideMenu =
-                navLinks.contains(event.target);
-
-            const clickedToggle =
-                menuToggle.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedToggle) {
-
-                navLinks.classList.remove("show");
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                menuToggle.textContent = "☰ Menu";
-
-            }
-
-        });
-
-    }
-
-
-    // ======================================
-    // SMOOTH SCROLLING
-    // ======================================
-
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-
-        link.addEventListener("click", function (event) {
-
-            const targetId = this.getAttribute("href");
-
-            const target = document.querySelector(targetId);
-
-            if (target) {
-
-                event.preventDefault();
-
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
-                // Update URL hash without jumping again
-                history.replaceState(null, "", targetId);
-
-            }
-
-        });
+      menuToggle.textContent = isOpen
+        ? "✕ Close"
+        : "☰ Menu";
 
     });
 
 
-    // ======================================
-    // ENQUIRY FORM BASIC VALIDATION
-    // ======================================
+    // CLOSE MENU AFTER CLICKING NAVIGATION LINK
 
-    const enquiryForm = document.getElementById("enquiryForm");
+    navLinks.querySelectorAll("a").forEach(function (link) {
 
-    if (enquiryForm) {
+      link.addEventListener("click", function () {
 
-        enquiryForm.addEventListener("submit", function (event) {
+        navLinks.classList.remove("show");
 
-            if (!enquiryForm.checkValidity()) {
+        menuToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
 
-                event.preventDefault();
+        menuToggle.textContent = "☰ Menu";
 
-                enquiryForm.reportValidity();
+      });
 
-            }
+    });
 
+
+    // CLOSE MENU WHEN CLICKING OUTSIDE
+
+    document.addEventListener("click", function (event) {
+
+      const clickedInsideMenu =
+        navLinks.contains(event.target);
+
+      const clickedToggle =
+        menuToggle.contains(event.target);
+
+      if (!clickedInsideMenu && !clickedToggle) {
+
+        navLinks.classList.remove("show");
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+        menuToggle.textContent = "☰ Menu";
+
+      }
+
+    });
+
+  }
+
+
+  // SMOOTH SCROLLING
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+    link.addEventListener("click", function (event) {
+
+      const targetId = this.getAttribute("href");
+
+      const target = document.querySelector(targetId);
+
+      if (target) {
+
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
         });
 
-    }
+        history.replaceState(null, "", targetId);
+
+      }
+
+    });
+
+  });
 
 });
