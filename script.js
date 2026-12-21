@@ -1,118 +1,123 @@
 
 /* ==========================================
    SPARC INTERNATIONAL WORKSHOP
-   WEBSITE JAVASCRIPT
+   COMPLETE WEBSITE JAVASCRIPT
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // AUTOMATIC COPYRIGHT YEAR
+    // AUTOMATIC COPYRIGHT YEAR
 
-  const year = document.getElementById("year");
+    const year = document.getElementById("year");
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
-
-
-  // MOBILE NAVIGATION
-
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  if (menuToggle && navLinks) {
-
-    // OPEN AND CLOSE MOBILE MENU
-
-    menuToggle.addEventListener("click", function () {
-
-      const isOpen = navLinks.classList.toggle("show");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
-
-      menuToggle.textContent = isOpen
-        ? "✕ Close"
-        : "☰ Menu";
-
-    });
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
 
 
-    // CLOSE MENU AFTER CLICKING NAVIGATION LINK
+    // MOBILE NAVIGATION
 
-    navLinks.querySelectorAll("a").forEach(function (link) {
-
-      link.addEventListener("click", function () {
-
-        navLinks.classList.remove("show");
-
-        menuToggle.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-
-        menuToggle.textContent = "☰ Menu";
-
-      });
-
-    });
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
 
-    // CLOSE MENU WHEN CLICKING OUTSIDE
+    // OPEN AND CLOSE MENU
 
-    document.addEventListener("click", function (event) {
+    if (menuToggle && navLinks) {
 
-      const clickedInsideMenu =
-        navLinks.contains(event.target);
+        menuToggle.addEventListener("click", function () {
 
-      const clickedToggle =
-        menuToggle.contains(event.target);
+            const isOpen = navLinks.classList.toggle("show");
 
-      if (!clickedInsideMenu && !clickedToggle) {
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
 
-        navLinks.classList.remove("show");
+            menuToggle.textContent = isOpen
+                ? "✕ Close"
+                : "☰ Menu";
 
-        menuToggle.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-
-        menuToggle.textContent = "☰ Menu";
-
-      }
-
-    });
-
-  }
-
-
-  // SMOOTH SCROLLING
-
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-
-    link.addEventListener("click", function (event) {
-
-      const targetId = this.getAttribute("href");
-
-      const target = document.querySelector(targetId);
-
-      if (target) {
-
-        event.preventDefault();
-
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
         });
 
-        history.replaceState(null, "", targetId);
 
-      }
+        // CLOSE MENU AFTER NAVIGATION
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggle.textContent = "☰ Menu";
+
+            });
+
+        });
+
+
+        // CLOSE MENU WHEN CLICKING OUTSIDE
+
+        document.addEventListener("click", function (event) {
+
+            const clickedInsideMenu =
+                navLinks.contains(event.target);
+
+            const clickedToggle =
+                menuToggle.contains(event.target);
+
+            if (!clickedInsideMenu && !clickedToggle) {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggle.textContent = "☰ Menu";
+
+            }
+
+        });
+
+    }
+
+
+    // SMOOTH SCROLLING
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = this.getAttribute("href");
+
+            if (!targetId || targetId === "#") {
+                return;
+            }
+
+            const target = document.querySelector(targetId);
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+                history.replaceState(null, "", targetId);
+
+            }
+
+        });
 
     });
-
-  });
 
 });
