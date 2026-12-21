@@ -6,7 +6,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // AUTOMATIC COPYRIGHT YEAR
+    // COPYRIGHT YEAR
 
     const year = document.getElementById("year");
 
@@ -20,10 +20,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
-
-    // OPEN AND CLOSE MENU
-
     if (menuToggle && navLinks) {
+
+        // OPEN AND CLOSE MENU
 
         menuToggle.addEventListener("click", function () {
 
@@ -96,10 +95,6 @@ document.addEventListener("DOMContentLoaded", function () {
         link.addEventListener("click", function (event) {
 
             const targetId = this.getAttribute("href");
-
-            if (!targetId || targetId === "#") {
-                return;
-            }
 
             const target = document.querySelector(targetId);
 
