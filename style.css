@@ -1,17 +1,13 @@
 
 /* ==========================================
    SPARC INTERNATIONAL WORKSHOP
-   COMPLETE WEBSITE STYLESHEET
+   OFFICIAL WEBSITE STYLESHEET
 ========================================== */
-
-
-/* GLOBAL SETTINGS */
 
 :root {
   --navy: #173d63;
   --blue: #28618e;
   --gold: #d9ad48;
-  --purple: #302c67;
   --light-blue: #edf3f9;
   --light-grey: #f5f7f9;
   --border: #e0e7ee;
@@ -60,27 +56,8 @@ textarea {
   margin: auto;
 }
 
-
 /* ==========================================
-   TOP BAR
-========================================== */
-
-.top-bar {
-  background: var(--navy);
-  color: white;
-  padding: 7px 0;
-  font-size: 12px;
-}
-
-.top-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-
-/* ==========================================
-   INSTITUTIONAL LOGO HEADER
+   INSTITUTIONAL HEADER
 ========================================== */
 
 .header {
@@ -120,7 +97,6 @@ textarea {
   background: #d9e0e7;
   flex-shrink: 0;
 }
-
 
 /* ==========================================
    NAVIGATION
@@ -169,25 +145,20 @@ textarea {
   cursor: pointer;
 }
 
-
 /* ==========================================
    HERO SECTION
 ========================================== */
 
 .hero {
-  background: linear-gradient(
-    120deg,
-    #f8fafc,
-    #edf3f9
-  );
-  padding: 70px 0;
+  background: linear-gradient(120deg, #f8fafc, #edf3f9);
+  padding: 65px 0;
   border-bottom: 1px solid var(--border);
 }
 
 .hero-inner {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
-  gap: 42px;
+  gap: 38px;
   align-items: center;
 }
 
@@ -207,46 +178,41 @@ textarea {
   margin-bottom: 18px;
 }
 
-
-/* HERO TITLE */
-
 .workshop-title {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 8px;
   line-height: 1.2;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .main-title {
-  font-size: clamp(30px, 3.4vw, 43px);
+  font-size: clamp(42px, 5vw, 62px);
   font-weight: 800;
   color: var(--navy);
-  letter-spacing: 0.4px;
-  line-height: 1.2;
+  letter-spacing: 1px;
+  line-height: 1.1;
 }
 
-.on-title {
-  text-align: center;
-  font-size: 25px;
+.workshop-line {
+  font-size: clamp(19px, 2.3vw, 27px);
   font-weight: 800;
-  color: var(--gold);
-  letter-spacing: 2px;
+  color: var(--navy);
+  line-height: 1.35;
 }
 
 .subtitle-title {
-  font-size: clamp(25px, 2.7vw, 35px);
+  font-size: clamp(25px, 3vw, 36px);
   font-weight: 700;
-  color: var(--blue);
+  color: #c18c19;
   line-height: 1.3;
-  text-align: center;
 }
 
 .gold-line {
   width: 65px;
   height: 4px;
   background: var(--gold);
-  margin: 22px 0;
+  margin: 20px 0;
 }
 
 .hero-text h2 {
@@ -267,7 +233,6 @@ textarea {
   line-height: 1.9;
   margin-bottom: 15px;
 }
-
 
 /* HERO BUTTONS */
 
@@ -310,22 +275,21 @@ textarea {
   transform: translateY(-2px);
 }
 
-
 /* ==========================================
-   COLLABORATION PANEL
+   ACADEMIC COLLABORATORS
 ========================================== */
 
 .collaboration-panel {
   background: white;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 26px 18px;
+  padding: 25px 17px;
   box-shadow: 0 10px 35px rgba(23,61,99,0.07);
 }
 
 .collaboration-heading {
   text-align: center;
-  margin-bottom: 23px;
+  margin-bottom: 22px;
 }
 
 .collaboration-heading span {
@@ -348,9 +312,6 @@ textarea {
   margin: 12px auto;
 }
 
-
-/* THREE HORIZONTAL CARDS */
-
 .collaboration-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -360,7 +321,7 @@ textarea {
 .collaboration-card {
   min-width: 0;
   text-align: center;
-  padding: 10px 7px;
+  padding: 9px 6px;
   border: 1px solid #e5eaf0;
   background: #f8fafc;
   border-radius: 8px;
@@ -375,10 +336,10 @@ textarea {
 
 .collaboration-image {
   width: 100%;
-  height: 105px;
+  height: 110px;
   overflow: hidden;
   border-radius: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
   background: #e5edf5;
 }
 
@@ -403,19 +364,8 @@ textarea {
 .collaboration-card p {
   color: var(--muted);
   font-size: 11px;
-  margin-bottom: 9px;
+  margin-bottom: 4px;
 }
-
-.partner-label {
-  display: inline-block;
-  padding: 4px 5px;
-  border-radius: 4px;
-  background: #fff3dd;
-  color: #94641d;
-  font-size: 9px;
-  font-weight: 700;
-}
-
 
 /* ==========================================
    GENERAL SECTIONS
@@ -452,81 +402,79 @@ textarea {
   font-size: 14px;
 }
 
-
 /* ==========================================
-   ABOUT SECTION
+   ABOUT THE WORKSHOP
 ========================================== */
 
 .about-content {
-  display: block;
   width: 100%;
   max-width: 1050px;
   margin: auto;
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  gap: 25px;
+  align-items: stretch;
 }
 
-.about-content h3 {
+.about-card,
+.participation-card {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 6px 22px rgba(23,61,99,0.045);
+}
+
+.about-card h3,
+.participation-card h3 {
   color: var(--navy);
-  font-size: 21px;
-  margin: 22px 0 13px;
+  font-size: 22px;
+  margin-bottom: 17px;
 }
 
-.about-content h3:first-child {
-  margin-top: 0;
-}
-
-.about-content p {
+.about-card p {
   color: #566574;
   font-size: 14px;
-  line-height: 1.9;
-  margin-bottom: 16px;
+  line-height: 1.95;
+  margin-bottom: 17px;
+  text-align: justify;
 }
 
-.about-subheading {
-  margin-top: 28px;
-}
-
-.content-list {
-  padding-left: 23px;
-  line-height: 1.9;
-  font-size: 14px;
-  color: #566574;
-}
-
-.content-list li {
-  padding-left: 4px;
-  margin-bottom: 6px;
+.about-card p:last-child {
+  margin-bottom: 0;
 }
 
 .participant-list {
   list-style: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 13px;
-  margin-top: 18px;
 }
 
 .participant-list li {
-  padding: 15px;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
-  border-radius: 5px;
-  background: #ffffff;
-}
-
-.participant-list strong {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border-radius: 6px;
+  background: var(--light-blue);
   color: var(--navy);
-  font-size: 14px;
-  margin-bottom: 5px;
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.participant-list span {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
+.participant-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 11px;
 }
-
 
 /* ==========================================
    ORGANIZERS AND SPEAKERS
@@ -535,89 +483,86 @@ textarea {
 .people-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 25px;
 }
 
 .person-card {
   background: white;
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 25px 18px;
+  padding: 22px;
   text-align: center;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.035);
   transition: 0.25s;
 }
 
 .person-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(23,61,99,0.08);
-  border-color: #b8cad9;
+  border-color: var(--gold);
 }
 
 .person-photo {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  margin: 0 auto 17px;
-  background: #e8eff5;
-  border: 2px solid #c3d1dd;
-  display: grid;
-  place-items: center;
-  color: var(--navy);
-  font-size: 11px;
-  font-weight: 700;
+  height: 170px;
+  background: var(--light-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  border-radius: 6px;
+  margin-bottom: 17px;
 }
 
 .person-card h3 {
   color: var(--navy);
-  font-size: 16px;
+  font-size: 17px;
+  margin-bottom: 7px;
 }
 
 .person-card p {
-  color: var(--muted);
   font-size: 13px;
+  color: var(--muted);
 }
 
-.person-card .person-role {
-  color: #a67524;
+.person-role {
+  color: #a67524 !important;
   font-weight: 700;
-  margin: 5px 0;
+  margin-bottom: 5px;
 }
-
 
 /* ==========================================
-   PROGRAMME
+   WORKSHOP PROGRAMME
 ========================================== */
 
 .programme-box {
   max-width: 850px;
   margin: auto;
-  padding: 30px;
   background: white;
+  padding: 30px;
+  border-radius: 10px;
   border: 1px solid var(--border);
-  border-radius: 9px;
 }
 
 .programme-day {
   display: flex;
-  gap: 22px;
   align-items: center;
+  gap: 22px;
   padding: 20px 0;
   border-bottom: 1px solid var(--border);
 }
 
 .day-label {
-  min-width: 85px;
-  padding: 10px;
-  text-align: center;
   background: var(--navy);
   color: white;
+  border-radius: 5px;
+  padding: 12px 17px;
   font-size: 12px;
   font-weight: 700;
-  border-radius: 4px;
+  flex-shrink: 0;
 }
 
 .programme-day h3 {
   color: var(--navy);
+  font-size: 18px;
 }
 
 .programme-day p,
@@ -628,549 +573,246 @@ textarea {
 
 .programme-note {
   margin-top: 20px;
+  text-align: center;
 }
-
 
 /* ==========================================
    REGISTRATION
 ========================================== */
 
-.registration-box {
-  max-width: 900px;
-  margin: auto;
-  padding: 38px;
-  text-align: center;
+.registration-section {
   background: white;
-  border: 1px solid var(--border);
-  border-radius: 9px;
+  padding-bottom: 65px;
 }
 
-.registration-box h3 {
-  color: var(--navy);
-  margin-bottom: 10px;
+.registration-section .section-heading {
+  margin-bottom: 20px;
 }
 
-.registration-box > p {
-  color: var(--muted);
-  font-size: 14px;
+.registration-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
 }
 
-.registration-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin: 28px 0;
+.register-button {
+  min-width: 185px;
+  padding: 14px 27px;
+  font-size: 15px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border-radius: 4px;
 }
 
-.registration-grid div {
-  background: var(--light-blue);
-  padding: 20px 10px;
-  border-radius: 5px;
+.register-arrow {
+  font-size: 19px;
+  transition: transform 0.2s;
 }
 
-.registration-grid small {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
+.register-button:hover .register-arrow {
+  transform: translateX(4px);
 }
-
-.registration-grid h3 {
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-
 
 /* ==========================================
-   SPARC - VENUE SECTION
-   Refined Institutional Design
+   WORKSHOP VENUE
 ========================================== */
 
-.venue-layout {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 30px;
-    align-items: center;
+.venue-section {
+  background: #f8fafc;
 }
 
-/* VENUE DETAILS CARD */
+.venue-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 30px;
+  align-items: stretch;
+}
 
 .venue-details {
-    background: #ffffff;
-    padding: 30px;
-    border: 1px solid #e8edf2;
-    border-radius: 14px;
-    box-shadow: 0 8px 28px rgba(20, 45, 75, 0.05);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.venue-details h3 {
-    color: var(--navy);
-    font-size: 25px;
-    font-weight: 700;
-    line-height: 1.4;
-    margin-bottom: 12px;
+/* FIXED HORIZONTAL ALIGNMENT */
+
+.venue-info-list {
+  width: 100%;
 }
 
-.venue-name {
-    color: #ad812d;
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 25px;
+.venue-info-row {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: 15px;
+  align-items: start;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-/* VENUE INFORMATION */
-
-.venue-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+.venue-info-row:first-child {
+  padding-top: 0;
 }
 
-.venue-info-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 17px 0;
-    border-bottom: 1px solid #edf0f3;
+.venue-info-row:last-child {
+  border-bottom: none;
 }
 
-.venue-info-item:last-child {
-    border-bottom: none;
+.venue-info-row strong {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
 }
 
-.venue-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 38px;
-    width: 38px;
-    height: 38px;
-    background: #f3f6fa;
-    border-radius: 50%;
-    font-size: 17px;
-    color: var(--navy);
+.venue-info-row span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
-
-.venue-info-item strong {
-    display: block;
-    color: #778394;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    margin-bottom: 5px;
-}
-
-.venue-info-item p {
-    color: var(--navy);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.7;
-    margin: 0;
-}
-
-/* MAP BUTTON */
 
 .map-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 22px;
-    padding: 12px 22px;
-    background: var(--navy);
-    color: #ffffff;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 20px;
+  padding: 11px 17px;
+  background: var(--navy);
+  color: white;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s;
 }
 
 .map-button:hover {
-    background: #b58a35;
-    color: #ffffff;
-    transform: translateY(-2px);
+  background: var(--blue);
+  transform: translateY(-2px);
 }
 
 /* GOOGLE MAP */
 
 .venue-map {
-    width: 100%;
-    height: 340px;
-    min-height: 340px;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid #e5eaf0;
-    box-shadow: 0 10px 30px rgba(20, 45, 75, 0.08);
-    background: #f4f6f8;
+  min-height: 380px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #e5edf5;
 }
 
 .venue-map iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 340px;
-    border: 0;
-}
-
-/* ==========================================
-   RESPONSIVE DESIGN
-========================================== */
-
-@media (max-width: 900px) {
-
-    .venue-layout {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
-
-    .venue-details {
-        padding: 23px;
-    }
-
-    .venue-map {
-        height: 320px;
-        min-height: 320px;
-    }
-
-    .venue-map iframe {
-        min-height: 320px;
-    }
-}
-
-@media (max-width: 650px) {
-
-    .venue-layout {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .venue-details {
-        padding: 22px;
-    }
-
-    .venue-details h3 {
-        font-size: 22px;
-    }
-
-    .venue-name {
-        font-size: 15px;
-        margin-bottom: 15px;
-    }
-
-    .venue-map {
-        height: 260px;
-        min-height: 260px;
-    }
-
-    .venue-map iframe {
-        min-height: 260px;
-    }
-
-    .map-button {
-        width: 100%;
-    }
-}
-
-
-
-/* ==========================================
-   CONTACT SECTION
-========================================== */
-
-.contact-section {
-  background: #ffffff;
-  padding: 85px 0 95px;
-}
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 75px;
-  align-items: start;
-}
-
-
-/* LEFT CONTACT DETAILS */
-
-.contact-left {
-  padding-top: 5px;
-}
-
-.contact-accent {
-  width: 48px;
-  height: 8px;
-  background: var(--gold);
-  transform: skewX(-35deg);
-  margin-bottom: 23px;
-}
-
-.contact-left h2 {
-  color: var(--purple);
-  font-size: 43px;
-  line-height: 1.2;
-  margin-bottom: 22px;
-  font-weight: 700;
-}
-
-.contact-detail {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  padding: 15px 0;
-  border-top: 1px solid #e4e4e8;
-}
-
-.contact-icon {
-  width: 41px;
-  height: 41px;
-  min-width: 41px;
-  border: 1px solid #e0e0e6;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--purple);
-  font-size: 20px;
-}
-
-.contact-detail span {
-  display: block;
-  color: #747486;
-  font-size: 13px;
-  margin-bottom: 2px;
-}
-
-.contact-detail p {
-  color: #29283d;
-  font-size: 15px;
-  line-height: 1.65;
-  margin: 0;
-}
-
-.contact-detail a {
-  color: var(--purple);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
-}
-
-
-/* CONTACT MAP */
-
-.contact-map {
-  position: relative;
-  width: 100%;
-  height: 265px;
-  margin-top: 20px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid #e2e2e8;
-}
-
-.contact-map iframe {
   width: 100%;
   height: 100%;
+  min-height: 380px;
   border: 0;
-  display: block;
 }
-
-.contact-map-link {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: #ffffff;
-  color: #2869bd;
-  padding: 9px 13px;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-
-.contact-map-link:hover {
-  background: var(--purple);
-  color: #ffffff;
-}
-
-
-/* ENQUIRY FORM CARD */
-
-.enquiry-card {
-  position: relative;
-  background: #ffffff;
-  border: 1px solid #e3e3e8;
-  border-radius: 17px;
-  padding: 37px 34px;
-  box-shadow: 0 12px 35px rgba(38,34,91,0.07);
-  overflow: hidden;
-}
-
-.enquiry-top-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: var(--gold);
-}
-
-.enquiry-card h3 {
-  color: var(--purple);
-  font-size: 23px;
-  margin-bottom: 8px;
-  font-weight: 700;
-}
-
-.enquiry-description {
-  font-size: 13px;
-  color: #777787;
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-
-/* FORM LAYOUT */
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 17px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 19px;
-}
-
-.form-group label {
-  color: #29283d;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.form-group label span {
-  color: #c65c52;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  border: 1px solid #d6d6df;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #29283d;
-  padding: 12px 14px;
-  font-family: inherit;
-  font-size: 13px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.form-group input,
-.form-group select {
-  min-height: 47px;
-}
-
-.form-group textarea {
-  min-height: 145px;
-  resize: vertical;
-  line-height: 1.6;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #a1a1ad;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: #655ca2;
-  box-shadow: 0 0 0 3px rgba(48,44,103,0.08);
-}
-
-
-/* FORM BUTTON */
-
-.enquiry-submit {
-  min-width: 165px;
-  padding: 13px 22px;
-  background: var(--purple);
-  color: #ffffff;
-  border: none;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 13px;
-  transition: all 0.25s ease;
-}
-
-.enquiry-submit:hover {
-  background: #d0a43c;
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.enquiry-submit span {
-  font-size: 19px;
-}
-
-.form-note {
-  color: #92929d;
-  font-size: 11px;
-  margin-top: 15px;
-}
-
 
 /* ==========================================
    FOOTER
 ========================================== */
 
 .footer {
-  background: #17344f;
+  background: #102d49;
   color: white;
   text-align: center;
-  padding: 38px 0;
+  padding: 42px 0;
 }
 
 .footer h3 {
-  color: white;
   font-size: 19px;
-  letter-spacing: 1.5px;
-  margin-bottom: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
 }
 
 .footer p {
-  color: #d2deea;
-  font-size: 12px;
+  font-size: 13px;
+  color: #d5e0eb;
+  margin: 5px 0;
 }
 
 .footer-line {
-  height: 1px;
-  background: #526a80;
-  margin: 22px 0;
+  width: 65px;
+  height: 2px;
+  background: var(--gold);
+  margin: 22px auto;
 }
 
 .footer-note {
-  margin-top: 8px;
+  font-size: 11px !important;
+  opacity: 0.8;
 }
 
-
 /* ==========================================
-   TABLET RESPONSIVENESS
+   RESPONSIVE DESIGN - TABLETS
 ========================================== */
 
-@media (max-width: 950px) {
+@media (max-width: 1000px) {
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+  }
+
+  .gold-line {
+    margin: 20px auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .collaboration-panel {
+    max-width: 850px;
+    width: 100%;
+    margin: auto;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .container {
+    width: 92%;
+  }
+
+  .header {
+    padding: 8px 0;
+  }
+
+  .institutional-header {
+    gap: 5px;
+    min-height: 58px;
+  }
+
+  .institution-logo {
+    height: 55px;
+  }
+
+  .institution-logo img {
+    max-height: 48px;
+    max-width: 100%;
+  }
+
+  .logo-divider {
+    height: 32px;
+  }
+
+  /* MOBILE MENU */
 
   .menu-toggle {
     display: block;
@@ -1178,111 +820,45 @@ textarea {
 
   .nav-links {
     display: none;
+    flex-direction: column;
+    align-items: stretch;
+    background: white;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    background: white;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px 20px;
-    border: 1px solid var(--border);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    padding: 10px 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
   }
 
   .nav-links.show {
     display: flex;
   }
 
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 35px;
+  .nav-links a {
+    padding: 11px;
+    border-bottom: 1px solid var(--border);
   }
 
-  .hero-text {
-    max-width: 760px;
-  }
-
-  .collaboration-panel {
-    max-width: 760px;
-    width: 100%;
-    margin: auto;
-  }
-
-  .venue-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
-
-  .enquiry-card {
-    padding: 28px 23px;
-  }
-
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVENESS
-========================================== */
-
-@media (max-width: 650px) {
-
-  .container {
-    width: 92%;
-  }
-
-  .top-inner {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .institutional-header {
-    justify-content: flex-start;
-    overflow-x: auto;
-    gap: 10px;
-  }
-
-  .institution-logo {
-    flex: 0 0 85px;
-    height: 58px;
-  }
-
-  .institution-logo img {
-    max-width: 82px;
-    max-height: 52px;
-  }
-
-  .logo-divider {
-    height: 35px;
-  }
+  /* HERO */
 
   .hero {
-    padding: 42px 0;
+    padding: 45px 0;
   }
 
   .main-title {
-    font-size: 29px;
+    font-size: 43px;
   }
 
-  .on-title {
-    font-size: 23px;
+  .workshop-line {
+    font-size: 20px;
   }
 
   .subtitle-title {
-    font-size: 25px;
+    font-size: 29px;
   }
 
-  .hero-text h2 {
-    font-size: 19px;
-  }
-
-  .collaboration-panel {
-    padding: 19px 10px;
-  }
+  /* COLLABORATORS */
 
   .collaboration-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1294,7 +870,7 @@ textarea {
   }
 
   .collaboration-image {
-    height: 72px;
+    height: 90px;
   }
 
   .collaboration-card h4 {
@@ -1302,395 +878,154 @@ textarea {
   }
 
   .collaboration-card p {
-    font-size: 9px;
+    font-size: 10px;
   }
 
-  .partner-label {
-    font-size: 8px;
-    padding: 4px;
-  }
+  /* SECTIONS */
 
   .section {
     padding: 50px 0;
   }
 
   .section-heading h2 {
-    font-size: 27px;
+    font-size: 26px;
   }
 
-  .participant-list {
+  .about-content {
     grid-template-columns: 1fr;
+  }
+
+  .about-card,
+  .participation-card {
+    padding: 23px;
+  }
+
+  .about-card p {
+    text-align: left;
+  }
+
+  /* PEOPLE */
+
+  .people-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .person-photo {
+    height: 135px;
+  }
+
+  /* VENUE */
+
+  .venue-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .venue-details {
+    padding: 25px;
+  }
+
+  .venue-map,
+  .venue-map iframe {
+    min-height: 320px;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+  .institutional-header {
+    gap: 3px;
+  }
+
+  .institution-logo {
+    height: 43px;
+  }
+
+  .institution-logo img {
+    max-height: 38px;
+  }
+
+  .logo-divider {
+    height: 27px;
+  }
+
+  .main-title {
+    font-size: 37px;
+  }
+
+  .workshop-line {
+    font-size: 17px;
+  }
+
+  .subtitle-title {
+    font-size: 25px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .collaboration-panel {
+    padding: 18px 8px;
+  }
+
+  .collaboration-grid {
+    gap: 5px;
+  }
+
+  .collaboration-image {
+    height: 70px;
+  }
+
+  .collaboration-card h4 {
+    font-size: 9px;
+  }
+
+  .collaboration-card p {
+    font-size: 9px;
   }
 
   .people-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 
   .programme-box {
-    padding: 20px;
+    padding: 18px;
   }
 
   .programme-day {
     gap: 12px;
   }
 
-  .registration-box {
-    padding: 22px 15px;
+  .day-label {
+    padding: 10px;
+    font-size: 10px;
   }
 
-  .registration-grid {
-    grid-template-columns: 1fr;
-  }
+  /* VENUE ALIGNMENT ON MOBILE */
 
-  .venue-map {
-    min-height: 320px;
-  }
-
-  .venue-map iframe {
-    min-height: 320px;
-  }
-
-  .contact-section {
-    padding: 55px 0 65px;
-  }
-
-  .contact-layout {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .contact-left h2 {
-    font-size: 35px;
-  }
-
-  .contact-map {
-    height: 240px;
-  }
-
-  .enquiry-card {
-    padding: 30px 20px;
-  }
-
-  .enquiry-card h3 {
-    font-size: 21px;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .enquiry-submit {
-    width: 100%;
-  }
-
-}
-
-
-/* ==========================================
-   EXTRA SMALL MOBILE
-========================================== */
-
-@media (max-width: 380px) {
-
-  .institution-logo {
-    flex-basis: 75px;
-  }
-
-  .institution-logo img {
-    max-width: 72px;
-  }
-
-  .main-title {
-    font-size: 26px;
-  }
-
-  .subtitle-title {
-    font-size: 22px;
-  }
-
-}
-
-/* ==========================================
-   VENUE & ENQUIRY SECTION
-========================================== */
-
-.venue-contact-section {
-    padding: 85px 0;
-    background: #fafbfc;
-}
-
-/* SECTION HEADING */
-
-.venue-contact-section .section-heading {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-label {
-    color: #b58a35;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.venue-contact-section .section-heading h2 {
-    color: var(--navy);
-    font-size: 34px;
-    margin: 12px 0;
-}
-
-.venue-contact-section .section-heading p {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-
-/* VENUE LAYOUT */
-
-.venue-layout {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 30px;
-    align-items: stretch;
-}
-
-
-/* VENUE DETAILS */
-
-.venue-details {
-    padding: 30px;
-    background: white;
-    border: 1px solid #e5eaf0;
-    border-radius: 14px;
-    box-shadow: 0 8px 25px rgba(20,45,75,0.05);
-}
-
-.venue-details > .venue-icon {
-    display: block;
-    font-size: 25px;
-    margin-bottom: 12px;
-}
-
-.venue-details h3 {
-    color: var(--navy);
-    font-size: 24px;
-    margin-bottom: 8px;
-}
-
-.venue-name {
-    color: #b58a35;
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-.venue-info {
-    display: flex;
-    flex-direction: column;
-}
-
-.venue-info-item {
+  .venue-info-row {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 10px;
     padding: 14px 0;
-    border-bottom: 1px solid #edf0f3;
-}
+  }
 
-.venue-info-item strong {
-    display: block;
-    color: #7b8795;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-}
+  .venue-info-row strong,
+  .venue-info-row span {
+    font-size: 12px;
+  }
 
-.venue-info-item p {
-    color: var(--navy);
-    font-size: 14px;
-    margin-top: 5px;
-    line-height: 1.6;
-}
+  .map-button {
+    font-size: 12px;
+  }
 
-
-/* MAP BUTTON */
-
-.map-button {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 12px 21px;
-    background: var(--navy);
-    color: white;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.map-button:hover {
-    background: #b58a35;
-    color: white;
-}
-
-
-/* MAP */
-
-.venue-map {
-    width: 100%;
-    height: 100%;
-    min-height: 340px;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid #e5eaf0;
-    box-shadow: 0 8px 25px rgba(20,45,75,0.07);
-}
-
-.venue-map iframe {
-    width: 100%;
-    height: 100%;
-    min-height: 340px;
-    border: 0;
-    display: block;
-}
-
-
-/* ==========================================
-   ENQUIRY FORM
-========================================== */
-
-.enquiry-wrapper {
-    max-width: 850px;
-    margin: 65px auto 0;
-    padding: 38px 42px;
-    background: white;
-    border: 1px solid #e5eaf0;
-    border-top: 4px solid #c69b42;
-    border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(20,45,75,0.06);
-}
-
-.enquiry-header {
-    margin-bottom: 28px;
-}
-
-.enquiry-header h3 {
-    color: var(--navy);
-    font-size: 26px;
-    margin: 10px 0;
-}
-
-.enquiry-header p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.enquiry-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group label {
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #dce1e8;
-    border-radius: 8px;
-    background: white;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #8170a7;
-    box-shadow: 0 0 0 3px rgba(90,67,145,0.08);
-}
-
-.form-group textarea {
-    min-height: 125px;
-    resize: vertical;
-}
-
-.enquiry-submit {
-    align-self: flex-start;
-    padding: 13px 28px;
-    border: none;
-    border-radius: 30px;
-    background: var(--purple);
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.enquiry-submit:hover {
-    background: #b58a35;
-    transform: translateY(-2px);
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVENESS
-========================================== */
-
-@media(max-width: 768px) {
-
-    .venue-contact-section {
-        padding: 60px 0;
-    }
-
-    .venue-layout {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .venue-details {
-        padding: 24px;
-    }
-
-    .venue-map {
-        height: 260px;
-        min-height: 260px;
-    }
-
-    .venue-map iframe {
-        min-height: 260px;
-    }
-
-    .enquiry-wrapper {
-        margin-top: 40px;
-        padding: 28px 22px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-    }
-
-    .enquiry-submit {
-        width: 100%;
-    }
+  .footer h3 {
+    font-size: 16px;
+  }
 
 }
