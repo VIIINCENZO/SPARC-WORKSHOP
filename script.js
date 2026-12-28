@@ -88,6 +88,32 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // FAQ ACCORDION
+    // Only one question stays open at a time.
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(function (item) {
+
+        item.addEventListener("toggle", function () {
+
+            if (item.open) {
+
+                faqItems.forEach(function (otherItem) {
+
+                    if (otherItem !== item) {
+                        otherItem.open = false;
+                    }
+
+                });
+
+            }
+
+        });
+
+    });
+
+
     // SMOOTH SCROLLING
 
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
@@ -95,6 +121,11 @@ document.addEventListener("DOMContentLoaded", function () {
         link.addEventListener("click", function (event) {
 
             const targetId = this.getAttribute("href");
+
+            if (!targetId || targetId === "#") {
+                return;
+            }
+
             const target = document.querySelector(targetId);
 
             if (target) {
