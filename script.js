@@ -1,12 +1,12 @@
 
 /* ==========================================
    SPARC INTERNATIONAL WORKSHOP
-   COMPLETE WEBSITE JAVASCRIPT
+   WEBSITE JAVASCRIPT
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // COPYRIGHT YEAR
+    // AUTOMATIC COPYRIGHT YEAR
 
     const year = document.getElementById("year");
 
@@ -95,7 +95,6 @@ document.addEventListener("DOMContentLoaded", function () {
         link.addEventListener("click", function (event) {
 
             const targetId = this.getAttribute("href");
-
             const target = document.querySelector(targetId);
 
             if (target) {
