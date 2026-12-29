@@ -1,111 +1,67 @@
 
-/* ==========================================
-   SPARC INTERNATIONAL WORKSHOP
-   WEBSITE JAVASCRIPT
-========================================== */
-
 document.addEventListener("DOMContentLoaded", function () {
-
-    // AUTOMATIC COPYRIGHT YEAR
-
-    const year = document.getElementById("year");
-
-    if (year) {
-        year.textContent = new Date().getFullYear();
-    }
-
 
     // MOBILE NAVIGATION
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
-    if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
 
-        // OPEN AND CLOSE MENU
+        const isOpen = navLinks.classList.toggle("active");
 
-        menuToggle.addEventListener("click", function () {
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.textContent = isOpen ? "✕" : "☰";
 
-            const isOpen = navLinks.classList.toggle("show");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-
-            menuToggle.textContent = isOpen
-                ? "✕ Close"
-                : "☰ Menu";
-
-        });
+    });
 
 
-        // CLOSE MENU AFTER NAVIGATION
+    // CLOSE MOBILE MENU AFTER CLICKING A LINK
 
-        navLinks.querySelectorAll("a").forEach(function (link) {
+    const navigationLinks = document.querySelectorAll(".nav-links a");
 
-            link.addEventListener("click", function () {
+    navigationLinks.forEach(function (link) {
 
-                navLinks.classList.remove("show");
+        link.addEventListener("click", function () {
 
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                menuToggle.textContent = "☰ Menu";
-
-            });
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
 
         });
 
-
-        // CLOSE MENU WHEN CLICKING OUTSIDE
-
-        document.addEventListener("click", function (event) {
-
-            const clickedInsideMenu =
-                navLinks.contains(event.target);
-
-            const clickedToggle =
-                menuToggle.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedToggle) {
-
-                navLinks.classList.remove("show");
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                menuToggle.textContent = "☰ Menu";
-
-            }
-
-        });
-
-    }
+    });
 
 
     // FAQ ACCORDION
-    // Only one question stays open at a time.
 
-    const faqItems = document.querySelectorAll(".faq-item");
+    const faqQuestions = document.querySelectorAll(".faq-question");
 
-    faqItems.forEach(function (item) {
+    faqQuestions.forEach(function (question) {
 
-        item.addEventListener("toggle", function () {
+        question.addEventListener("click", function () {
 
-            if (item.open) {
+            const currentItem = question.closest(".faq-item");
+            const isCurrentlyOpen = currentItem.classList.contains("active");
 
-                faqItems.forEach(function (otherItem) {
+            // Close all other FAQ items
 
-                    if (otherItem !== item) {
-                        otherItem.open = false;
-                    }
+            document.querySelectorAll(".faq-item").forEach(function (item) {
 
-                });
+                item.classList.remove("active");
+
+                item.querySelector(".faq-question")
+                    .setAttribute("aria-expanded", "false");
+
+            });
+
+            // Toggle the selected FAQ
+
+            if (!isCurrentlyOpen) {
+
+                currentItem.classList.add("active");
+
+                question.setAttribute("aria-expanded", "true");
 
             }
 
@@ -114,30 +70,37 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // SMOOTH SCROLLING
+    // AUTOMATIC FOOTER YEAR
 
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    const currentYear = document.getElementById("currentYear");
 
-        link.addEventListener("click", function (event) {
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
 
-            const targetId = this.getAttribute("href");
 
-            if (!targetId || targetId === "#") {
-                return;
-            }
+    // SMOOTH SCROLL FOR NAVIGATION
 
-            const target = document.querySelector(targetId);
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
 
-            if (target) {
+        anchor.addEventListener("click", function (event) {
 
-                event.preventDefault();
+            const targetId = anchor.getAttribute("href");
 
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
+            if (targetId.length > 1) {
 
-                history.replaceState(null, "", targetId);
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+
+                    event.preventDefault();
+
+                    targetElement.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                }
 
             }
 
