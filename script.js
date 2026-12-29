@@ -1,66 +1,148 @@
 
+/* ==========================================
+   SPARC INTERNATIONAL WORKSHOP
+   WEBSITE JAVASCRIPT
+========================================== */
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // FOOTER YEAR
-    const year = document.getElementById("currentYear");
+    // AUTOMATIC COPYRIGHT YEAR
+
+    const year = document.getElementById("year");
+
     if (year) {
         year.textContent = new Date().getFullYear();
     }
 
+
     // MOBILE NAVIGATION
+
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
     if (menuToggle && navLinks) {
 
-        menuToggle.addEventListener("click", function () {
-            const isOpen = navLinks.classList.toggle("active");
+        // OPEN AND CLOSE MENU
 
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-            menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.textContent = isOpen
+                ? "✕ Close"
+                : "☰ Menu";
+
         });
+
+
+        // CLOSE MENU AFTER NAVIGATION
 
         navLinks.querySelectorAll("a").forEach(function (link) {
+
             link.addEventListener("click", function () {
-                navLinks.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.textContent = "☰";
+
+                navLinks.classList.remove("show");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggle.textContent = "☰ Menu";
+
             });
+
         });
+
+
+        // CLOSE MENU WHEN CLICKING OUTSIDE
+
+        document.addEventListener("click", function (event) {
+
+            const clickedInsideMenu =
+                navLinks.contains(event.target);
+
+            const clickedToggle =
+                menuToggle.contains(event.target);
+
+            if (!clickedInsideMenu && !clickedToggle) {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggle.textContent = "☰ Menu";
+
+            }
+
+        });
+
     }
 
+
     // FAQ ACCORDION
+    // Only one question stays open at a time.
+
     const faqItems = document.querySelectorAll(".faq-item");
 
     faqItems.forEach(function (item) {
 
-        const question = item.querySelector(".faq-question");
+        item.addEventListener("toggle", function () {
 
-        if (!question) return;
+            if (item.open) {
 
-        question.addEventListener("click", function () {
+                faqItems.forEach(function (otherItem) {
 
-            const wasOpen = item.classList.contains("active");
+                    if (otherItem !== item) {
+                        otherItem.open = false;
+                    }
 
-            // Close all FAQs
-            faqItems.forEach(function (otherItem) {
-                otherItem.classList.remove("active");
+                });
 
-                const otherQuestion =
-                    otherItem.querySelector(".faq-question");
-
-                if (otherQuestion) {
-                    otherQuestion.setAttribute("aria-expanded", "false");
-                }
-            });
-
-            // Open selected FAQ
-            if (!wasOpen) {
-                item.classList.add("active");
-                question.setAttribute("aria-expanded", "true");
             }
 
         });
+
+    });
+
+
+    // SMOOTH SCROLLING
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = this.getAttribute("href");
+
+            if (!targetId || targetId === "#") {
+                return;
+            }
+
+            const target = document.querySelector(targetId);
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+                history.replaceState(null, "", targetId);
+
+            }
+
+        });
+
     });
 
 });
