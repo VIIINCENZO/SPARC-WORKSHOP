@@ -1,92 +1,42 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SPARC International Workshop | NFSU</title>
+    <title>SPARC International Workshop | Data to Evidence in the Age of AI</title>
 
-    <meta name="description"
-        content="SPARC International Workshop - Data to Evidence in the Age of AI, National Forensic Sciences University, Gandhinagar.">
-
-    <meta name="theme-color" content="#17365b">
+    <meta name="description" content="SPARC International Workshop on Data to Evidence in the Age of AI, organised by National Forensic Sciences University in collaboration with IIT Kharagpur and The University of Queensland.">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- ======================================
-     INSTITUTIONAL LOGOS
-====================================== -->
+<!-- ================= HEADER ================= -->
 
-<header class="header">
-
-    <div class="container institutional-header">
-
-        <div class="institution-logo">
-            <img src="./mha.svg" alt="Ministry of Home Affairs">
-        </div>
-
-        <span class="logo-divider"></span>
-
-        <div class="institution-logo">
-            <img src="./nfsu-logo.png"
-                 alt="National Forensic Sciences University">
-        </div>
-
-        <span class="logo-divider"></span>
-
-        <div class="institution-logo">
-            <img src="./sparc-logo.png" alt="SPARC">
-        </div>
-
-        <span class="logo-divider"></span>
-
-        <div class="institution-logo">
-            <img src="./iit.png" alt="IIT Kharagpur">
-        </div>
-
-        <span class="logo-divider"></span>
-
-        <div class="institution-logo">
-            <img src="./university.png"
-                 alt="The University of Queensland">
-        </div>
-
-        <span class="logo-divider"></span>
-
-        <div class="institution-logo">
-            <img src="./ME.png" alt="Ministry of Education">
-        </div>
-
+<header class="site-header">
+    <div class="logo-strip">
+        <img src="mha.svg" alt="Ministry of Home Affairs">
+        <img src="nfsu-logo.png" alt="National Forensic Sciences University">
+        <img src="sparc-logo.png" alt="SPARC">
+        <img src="iit.png" alt="IIT Kharagpur">
+        <img src="university.png" alt="University of Queensland">
     </div>
 
-</header>
+    <nav class="navbar">
+        <a href="#home" class="nav-brand">SPARC WORKSHOP</a>
 
-
-<!-- ======================================
-     NAVIGATION
-====================================== -->
-
-<nav class="navbar">
-
-    <div class="container nav-inner">
-
-        <button class="menu-toggle"
-                id="menuToggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="navLinks">
-
-            ☰ Menu
-
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            ☰
         </button>
 
         <ul class="nav-links" id="navLinks">
-
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#speakers">Speakers</a></li>
@@ -94,670 +44,538 @@
             <li><a href="#registration">Registration</a></li>
             <li><a href="#venue">Venue</a></li>
             <li><a href="#faqs">FAQs</a></li>
-
         </ul>
-
-    </div>
-
-</nav>
+    </nav>
+</header>
 
 
-<main>
-
-<!-- ======================================
-     HERO SECTION
-====================================== -->
+<!-- ================= HERO SECTION ================= -->
 
 <section class="hero" id="home">
 
-    <div class="container hero-inner">
+    <div class="hero-overlay"></div>
 
-        <div class="hero-text">
+    <div class="hero-content">
 
-            <h1 class="workshop-title">
+        <p class="hero-label">SPARC INTERNATIONAL WORKSHOP ON</p>
 
-                <span class="main-title">
-                    SPARC INTERNATIONAL WORKSHOP
-                </span>
+        <h1>Data to Evidence in the Age of AI</h1>
 
-                <span class="subtitle-title">
-                    Data to Evidence in the Age of AI
-                </span>
+        <div class="hero-divider"></div>
 
-            </h1>
+        <h2>National Forensic Sciences University</h2>
 
-            <div class="gold-line"></div>
-
-            <h2>National Forensic Sciences University</h2>
-
-            <p class="location">
-                Gandhinagar, Gujarat, India
-            </p>
-
-            <div class="hero-description">
-
-                <p>
-                    An international academic platform organised by
-                    the National Forensic Sciences University in
-                    collaboration with IIT Kharagpur, India, and
-                    The University of Queensland, Australia.
-                </p>
-
-                <p>
-                    Exploring the evolving landscape of Artificial
-                    Intelligence, digital evidence, forensic
-                    authentication and emerging technologies.
-                </p>
-
-            </div>
-
-            <div class="hero-buttons">
-
-                <a href="#about" class="btn btn-primary">
-                    About the Workshop
-                </a>
-
-                <a href="#registration" class="btn btn-secondary">
-                    Register Now
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <!-- ACADEMIC PARTNERS -->
-
-        <div class="collaboration-panel">
-
-            <div class="collaboration-heading">
-
-                <h3>Academic Partners</h3>
-
-                <div class="heading-line"></div>
-
-            </div>
-
-            <div class="collaboration-grid">
-
-                <article class="collaboration-card">
-
-                    <div class="collaboration-image">
-
-                        <img src="./nfsu-campus.jpg"
-                             alt="National Forensic Sciences University campus">
-
-                    </div>
-
-                    <h4>National Forensic Sciences University</h4>
-
-                    <p>India</p>
-
-                </article>
-
-
-                <article class="collaboration-card">
-
-                    <div class="collaboration-image">
-
-                        <img src="./iit-kharagpur-campus.jpg"
-                             alt="IIT Kharagpur campus">
-
-                    </div>
-
-                    <h4>Indian Institute of Technology</h4>
-
-                    <p>Kharagpur, India</p>
-
-                </article>
-
-
-                <article class="collaboration-card">
-
-                    <div class="collaboration-image">
-
-                        <img src="./queensland-campus.jpg"
-                             alt="The University of Queensland campus">
-
-                    </div>
-
-                    <h4>The University of Queensland</h4>
-
-                    <p>Australia</p>
-
-                </article>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ======================================
-     ABOUT THE WORKSHOP
-====================================== -->
-
-<section class="section" id="about">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>About the Workshop</h2>
-
-            <p>Data to Evidence in the Age of AI</p>
-
-            <div class="heading-line"></div>
-
-        </div>
-
-
-        <div class="about-content">
-
-            <div class="about-card">
-
-                <h3>Workshop Overview</h3>
-
-                <p>
-                    The SPARC International Workshop to be organized by
-                    the National Forensic Sciences University, Gandhinagar
-                    in collaboration with IIT Kharagpur, India, and the
-                    University of Queensland, Australia aims at providing
-                    a platform for discussion and brainstorming on the
-                    need of separating fact from fabrication as AI floods
-                    the digital world with synthetic content.
-                </p>
-
-                <p>
-                    The workshop covers talks, panel discussion and
-                    hands-on sessions on forensic readiness, AI-assisted
-                    analysis, deepfake detection and correlating data
-                    from mixed sources.
-                </p>
-
-            </div>
-
-
-            <div class="participation-card">
-
-                <h3>Who can Participate</h3>
-
-                <ul class="participant-list">
-
-                    <li>Academicians</li>
-                    <li>Researchers</li>
-                    <li>Professionals</li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ======================================
-     SPEAKERS
-====================================== -->
-
-<section class="section grey-bg" id="speakers">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>Speakers</h2>
-
-            <p>
-                Meet the experts sharing their knowledge and insights.
-            </p>
-
-            <div class="heading-line"></div>
-
-        </div>
-
-
-        <!-- Speaker profiles can be updated later -->
-
-        <div class="people-grid">
-
-            <article class="person-card">
-
-                <div class="person-photo">
-
-                    <img src="./speaker-1.jpg"
-                         alt="Speaker"
-                         onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder');">
-
-                </div>
-
-                <h3>Name of Speaker</h3>
-
-                <p class="person-institution">
-                    Designation and Institution
-                </p>
-
-            </article>
-
-
-            <article class="person-card">
-
-                <div class="person-photo">
-
-                    <img src="./speaker-2.jpg"
-                         alt="Speaker"
-                         onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder');">
-
-                </div>
-
-                <h3>Name of Speaker</h3>
-
-                <p class="person-institution">
-                    Designation and Institution
-                </p>
-
-            </article>
-
-
-            <article class="person-card">
-
-                <div class="person-photo">
-
-                    <img src="./speaker-3.jpg"
-                         alt="Speaker"
-                         onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder');">
-
-                </div>
-
-                <h3>Name of Speaker</h3>
-
-                <p class="person-institution">
-                    Designation and Institution
-                </p>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ======================================
-     PROGRAMME
-====================================== -->
-
-<section class="section" id="programme">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>Workshop Programme</h2>
-
-            <p>
-                Detailed programme and session timings
-                will be announced shortly.
-            </p>
-
-            <div class="heading-line"></div>
-
-        </div>
-
-
-        <div class="programme-box">
-
-            <div class="programme-day">
-
-                <div class="day-label">DAY 01</div>
-
-                <div>
-                    <h3>7 January 2027</h3>
-                    <p>Session details and timings to be announced.</p>
-                </div>
-
-            </div>
-
-
-            <div class="programme-day">
-
-                <div class="day-label">DAY 02</div>
-
-                <div>
-                    <h3>8 January 2027</h3>
-                    <p>Session details and timings to be announced.</p>
-                </div>
-
-            </div>
-
-            <p class="programme-note">
-                The detailed programme will be updated here.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ======================================
-     REGISTRATION
-====================================== -->
-
-<section class="registration-section" id="registration">
-
-    <div class="container registration-container">
-
-        <div class="registration-content">
-
-            <div class="registration-accent"></div>
-
-            <h2>Registration</h2>
-
-            <p>
-                Secure your participation through the official
-                registration form.
-            </p>
-
-            <a href="https://forms.gle/r4PX1pcGTK6tTmW16"
-               class="register-button"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <span>Register Now</span>
-                <span class="register-arrow">↗</span>
-
-            </a>
-
-        </div>
-
-
-        <div class="registration-art" aria-hidden="true">
-
-            <div class="art-circle art-circle-one"></div>
-            <div class="art-circle art-circle-two"></div>
-            <div class="art-circle art-circle-three"></div>
-
-            <div class="registration-symbol">
-
-                <span class="symbol-line"></span>
-                <span class="symbol-line"></span>
-                <span class="symbol-line short"></span>
-                <span class="symbol-check">✓</span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ======================================
-     VENUE
-====================================== -->
-
-<section class="section venue-section" id="venue">
-
-    <div class="container">
-
-        <div class="section-heading venue-heading">
-
-            <h2>Venue</h2>
-
-            <div class="heading-line"></div>
-
-            <p>
-                We look forward to welcoming you to
-                National Forensic Sciences University, Gandhinagar.
-            </p>
-
-        </div>
-
-
-        <div class="venue-layout">
-
-            <div class="venue-details">
-
-                <div class="venue-card-heading">
-
-                    <div class="venue-icon">⌖</div>
-
-                    <div>
-                        <h3>Venue Information</h3>
-                    </div>
-
-                </div>
-
-
-                <div class="venue-info-list">
-
-                    <div class="venue-info-row">
-
-                        <div class="venue-info-label">
-                            Institution
-                        </div>
-
-                        <div class="venue-info-value">
-                            National Forensic Sciences University
-                        </div>
-
-                    </div>
-
-
-                    <div class="venue-info-row">
-
-                        <div class="venue-info-label">
-                            Venue
-                        </div>
-
-                        <div class="venue-info-value">
-                            Banquet Hall, International Guest House, NFSU
-                        </div>
-
-                    </div>
-
-
-                    <div class="venue-info-row">
-
-                        <div class="venue-info-label">
-                            Location
-                        </div>
-
-                        <div class="venue-info-value">
-                            Gandhinagar, Gujarat, India
-                        </div>
-
-                    </div>
-
-
-                    <div class="venue-info-row">
-
-                        <div class="venue-info-label">
-                            Dates
-                        </div>
-
-                        <div class="venue-info-value">
-                            7–8 January 2027
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <a href="https://www.google.com/maps/search/?api=1&query=Banquet+Hall+International+Guest+House+NFSU+Gandhinagar"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="map-button">
-
-                    View Location on Google Maps ↗
-
-                </a>
-
-            </div>
-
-
-            <div class="venue-map-wrapper">
-
-                <div class="map-top-label">
-
-                    <span class="map-dot"></span>
-
-                    NFSU, Gandhinagar
-
-                </div>
-
-                <iframe
-                    src="https://maps.google.com/maps?q=National%20Forensic%20Sciences%20University%20Gandhinagar&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                    title="National Forensic Sciences University location map"
-                    loading="lazy"
-                    allowfullscreen
-                    referrerpolicy="no-referrer-when-downgrade">
-
-                </iframe>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ======================================
-     FREQUENTLY ASKED QUESTIONS
-====================================== -->
-
-<section class="section grey-bg faq-section" id="faqs">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>Frequently Asked Questions</h2>
-
-            <p>
-                Important information for participants.
-            </p>
-
-            <div class="heading-line"></div>
-
-        </div>
-
-
-        <div class="faq-container">
-
-
-            <!-- FAQ 1 -->
-
-            <details class="faq-item">
-
-                <summary>
-                    Is there any registration fee for the workshop?
-                </summary>
-
-                <div class="faq-answer">
-
-                    <p>
-                        No, there is no registration fee for participating
-                        in the workshop.
-                    </p>
-
-                </div>
-
-            </details>
-
-
-            <!-- FAQ 2 -->
-
-            <details class="faq-item">
-
-                <summary>
-                    What is the mode of the workshop?
-                </summary>
-
-                <div class="faq-answer">
-
-                    <p>
-                        The workshop will be conducted in person at
-                        the National Forensic Sciences University,
-                        Gandhinagar, Gujarat, India.
-                    </p>
-
-                </div>
-
-            </details>
-
-
-            <!-- FAQ 3 -->
-
-            <details class="faq-item">
-
-                <summary>
-                    How will the seats be allotted?
-                </summary>
-
-                <div class="faq-answer">
-
-                    <p>
-                        Seats are limited and will be allotted on a
-                        first-come, first-served basis, so register early!
-                    </p>
-
-                </div>
-
-            </details>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-</main>
-
-
-<!-- ======================================
-     FOOTER
-====================================== -->
-
-<footer class="footer">
-
-    <div class="container">
-
-        <h3>SPARC INTERNATIONAL WORKSHOP</h3>
-
-        <p>Data to Evidence in the Age of AI</p>
-
-        <p>
-            National Forensic Sciences University |
+        <p class="hero-location">
             Gandhinagar, Gujarat, India
         </p>
 
-        <div class="footer-line"></div>
+        <p class="hero-description">
+            An international academic platform organised by the
+            National Forensic Sciences University in collaboration
+            with IIT Kharagpur, India, and The University of
+            Queensland, Australia.
+        </p>
+
+        <p class="hero-description secondary-description">
+            Exploring the evolving landscape of Artificial Intelligence,
+            digital evidence, forensic authentication and emerging technologies.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#about" class="btn btn-primary">Explore Workshop</a>
+            <a href="#registration" class="btn btn-outline">Register Now</a>
+        </div>
+
+        <div class="hero-date">
+            <span>07–08 January 2027</span>
+            <span>Gandhinagar, India</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= ACADEMIC PARTNERS ================= -->
+
+<section class="partners-section">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">INSTITUTIONAL COLLABORATION</span>
+            <h2>Academic Partners</h2>
+        </div>
+
+        <div class="partners-grid">
+
+            <div class="partner-card">
+                <img src="nfsu-campus.jpg"
+                     alt="National Forensic Sciences University campus">
+                <h3>National Forensic Sciences University</h3>
+                <p>India</p>
+            </div>
+
+            <div class="partner-card">
+                <img src="iit-kharagpur-campus.jpg"
+                     alt="IIT Kharagpur campus">
+                <h3>Indian Institute of Technology</h3>
+                <p>Kharagpur, India</p>
+            </div>
+
+            <div class="partner-card">
+                <img src="queensland-campus.jpg"
+                     alt="University of Queensland campus">
+                <h3>The University of Queensland</h3>
+                <p>Australia</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+
+<section class="about-section section-padding" id="about">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">ABOUT THE EVENT</span>
+            <h2>About the Workshop</h2>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-main">
+                <h3>Data to Evidence in the Age of AI</h3>
+
+                <p>
+                    The SPARC International Workshop, to be organised by
+                    the National Forensic Sciences University, Gandhinagar,
+                    in collaboration with IIT Kharagpur, India, and
+                    The University of Queensland, Australia, aims to
+                    provide a platform for discussion and brainstorming
+                    on the need to separate fact from fabrication as
+                    Artificial Intelligence increasingly introduces
+                    synthetic content into the digital world.
+                </p>
+
+                <p>
+                    The workshop will feature expert talks, panel
+                    discussions and hands-on sessions covering forensic
+                    readiness, AI-assisted analysis, deepfake detection
+                    and the correlation of data from multiple sources.
+                </p>
+            </div>
+
+            <div class="participation-card">
+                <span class="eyebrow">PARTICIPATION</span>
+                <h3>Who Can Participate?</h3>
+
+                <ul>
+                    <li>Academicians</li>
+                    <li>Researchers</li>
+                    <li>Professionals</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= INVITED SPEAKERS ================= -->
+
+<section class="speakers-section section-padding" id="speakers">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">EXPERT INSIGHTS</span>
+            <h2>Invited Speakers</h2>
+
+            <p class="section-subtitle">
+                Distinguished academicians and experts from leading
+                national and international institutions.
+            </p>
+        </div>
+
+        <div class="speakers-grid">
+
+            <!-- SPEAKER 1 -->
+
+            <article class="speaker-card">
+
+                <div class="speaker-image">
+                    <img src="parag.png"
+                         alt="Dr. Parag H. Rughani"
+                         loading="lazy">
+                </div>
+
+                <div class="speaker-info">
+                    <span class="speaker-tag">INVITED SPEAKER</span>
+
+                    <h3>Dr. Parag H. Rughani</h3>
+
+                    <p class="speaker-designation">
+                        Professor
+                    </p>
+
+                    <p class="speaker-institution">
+                        National Forensic Sciences University
+                    </p>
+                </div>
+
+            </article>
+
+
+            <!-- SPEAKER 2 -->
+
+            <article class="speaker-card">
+
+                <div class="speaker-image">
+                    <img src="rajat.png"
+                         alt="Rajat S. Chakraborty"
+                         loading="lazy">
+                </div>
+
+                <div class="speaker-info">
+                    <span class="speaker-tag">INVITED SPEAKER</span>
+
+                    <h3>Rajat S. Chakraborty</h3>
+
+                    <p class="speaker-designation">
+                        Professor
+                    </p>
+
+                    <p class="speaker-institution">
+                        IIT Kharagpur
+                    </p>
+                </div>
+
+            </article>
+
+
+            <!-- SPEAKER 3 -->
+
+            <article class="speaker-card">
+
+                <div class="speaker-image">
+                    <img src="priyanka.png"
+                         alt="Dr. Priyanka Singh"
+                         loading="lazy">
+                </div>
+
+                <div class="speaker-info">
+                    <span class="speaker-tag">INVITED SPEAKER</span>
+
+                    <h3>Dr. Priyanka Singh</h3>
+
+                    <p class="speaker-designation">
+                        Senior Lecturer
+                    </p>
+
+                    <p class="speaker-institution">
+                        The University of Queensland
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= PROGRAMME ================= -->
+
+<section class="programme-section section-padding" id="programme">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">EVENT SCHEDULE</span>
+            <h2>Workshop Programme</h2>
+
+            <p class="section-subtitle">
+                Detailed programme and session timings will be announced shortly.
+            </p>
+        </div>
+
+        <div class="programme-grid">
+
+            <div class="programme-card">
+                <span class="day-label">DAY 01</span>
+                <h3>07 January 2027</h3>
+                <div class="programme-line"></div>
+                <p>Session details and timings to be announced.</p>
+            </div>
+
+            <div class="programme-card">
+                <span class="day-label">DAY 02</span>
+                <h3>08 January 2027</h3>
+                <div class="programme-line"></div>
+                <p>Session details and timings to be announced.</p>
+            </div>
+
+        </div>
+
+        <p class="programme-note">
+            The detailed programme will be updated here.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- ================= REGISTRATION ================= -->
+
+<section class="registration-section section-padding" id="registration">
+
+    <div class="registration-content">
+
+        <span class="eyebrow">JOIN THE WORKSHOP</span>
+
+        <h2>Registration</h2>
 
         <p>
-            © <span id="year"></span>
-            SPARC Workshop. All Rights Reserved.
+            Secure your participation in the SPARC International Workshop
+            on Data to Evidence in the Age of AI.
         </p>
 
-        <p class="footer-note">
-            Website maintained by the Workshop Organising Committee.
-        </p>
+        <a href="https://forms.gle/r4PX1pcGTK6tTmW16"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-primary registration-btn">
+            Register Now ↗
+        </a>
 
+    </div>
+</section>
+
+
+<!-- ================= VENUE ================= -->
+
+<section class="venue-section section-padding" id="venue">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">LOCATION</span>
+            <h2>Venue</h2>
+
+            <p class="section-subtitle">
+                We look forward to welcoming you to National Forensic
+                Sciences University, Gandhinagar.
+            </p>
+        </div>
+
+        <div class="venue-grid">
+
+            <div class="venue-details">
+
+                <div class="venue-item">
+                    <span class="venue-icon">⌂</span>
+                    <div>
+                        <h3>Institution</h3>
+                        <p>National Forensic Sciences University</p>
+                    </div>
+                </div>
+
+                <div class="venue-item">
+                    <span class="venue-icon">⌖</span>
+                    <div>
+                        <h3>Venue</h3>
+                        <p>Banquet Hall, International Guest House, NFSU</p>
+                    </div>
+                </div>
+
+                <div class="venue-item">
+                    <span class="venue-icon">◉</span>
+                    <div>
+                        <h3>Location</h3>
+                        <p>Gandhinagar, Gujarat, India</p>
+                    </div>
+                </div>
+
+                <div class="venue-item">
+                    <span class="venue-icon">▦</span>
+                    <div>
+                        <h3>Dates</h3>
+                        <p>07–08 January 2027</p>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=National+Forensic+Sciences+University+Gandhinagar"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="map-link">
+                    View Location on Google Maps ↗
+                </a>
+
+            </div>
+
+            <div class="venue-image">
+                <img src="nfsu-campus.jpg"
+                     alt="National Forensic Sciences University Gandhinagar">
+                <div class="venue-image-caption">
+                    <h3>National Forensic Sciences University</h3>
+                    <p>Gandhinagar, Gujarat, India</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= FAQs ================= -->
+
+<section class="faq-section section-padding" id="faqs">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">NEED TO KNOW MORE?</span>
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="section-subtitle">
+                Find answers to common queries about the workshop.
+            </p>
+        </div>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Is there any registration fee for the workshop?
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        No. There is no registration fee for participating
+                        in the workshop.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What is the mode of the workshop?
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        The workshop will be conducted in person at
+                        National Forensic Sciences University,
+                        Gandhinagar, Gujarat.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Are the seats limited?
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Yes. Seats are limited and will be allotted on
+                        a first-come, first-served basis.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What are the dates of the workshop?
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        The workshop will be held on 07 and 08 January 2027.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Where will the workshop be conducted?
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        The workshop will take place at the Banquet Hall,
+                        International Guest House, National Forensic
+                        Sciences University, Gandhinagar, Gujarat.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Who can participate in the workshop?
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Academicians, researchers and professionals
+                        interested in Artificial Intelligence, digital
+                        evidence and forensic sciences can participate.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>SPARC INTERNATIONAL WORKSHOP</h2>
+            <p>Data to Evidence in the Age of AI</p>
+            <p class="footer-location">
+                National Forensic Sciences University<br>
+                Gandhinagar, Gujarat, India
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#about">About</a>
+            <a href="#speakers">Invited Speakers</a>
+            <a href="#programme">Programme</a>
+            <a href="#registration">Registration</a>
+            <a href="#venue">Venue</a>
+            <a href="#faqs">FAQs</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © <span id="currentYear">2026</span>
+            SPARC International Workshop. All Rights Reserved.
+        </p>
+        <p>Website maintained by the Workshop Organising Committee.</p>
     </div>
 
 </footer>
