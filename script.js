@@ -1,66 +1,111 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // FOOTER YEAR
-    const year = document.getElementById("currentYear");
-    if (year) {
-        year.textContent = new Date().getFullYear();
-    }
-
     // MOBILE NAVIGATION
+
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
-    if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
 
-        menuToggle.addEventListener("click", function () {
-            const isOpen = navLinks.classList.toggle("active");
+        const isOpen = navLinks.classList.toggle("active");
 
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-            menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+
+    // CLOSE MOBILE MENU AFTER CLICKING A LINK
+
+    const navigationLinks = document.querySelectorAll(".nav-links a");
+
+    navigationLinks.forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+
         });
 
-        navLinks.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.textContent = "☰";
-            });
-        });
-    }
+    });
+
 
     // FAQ ACCORDION
-    const faqItems = document.querySelectorAll(".faq-item");
 
-    faqItems.forEach(function (item) {
+    const faqQuestions = document.querySelectorAll(".faq-question");
 
-        const question = item.querySelector(".faq-question");
-
-        if (!question) return;
+    faqQuestions.forEach(function (question) {
 
         question.addEventListener("click", function () {
 
-            const wasOpen = item.classList.contains("active");
+            const currentItem = question.closest(".faq-item");
+            const isCurrentlyOpen = currentItem.classList.contains("active");
 
-            // Close all FAQs
-            faqItems.forEach(function (otherItem) {
-                otherItem.classList.remove("active");
+            // Close all other FAQ items
 
-                const otherQuestion =
-                    otherItem.querySelector(".faq-question");
+            document.querySelectorAll(".faq-item").forEach(function (item) {
 
-                if (otherQuestion) {
-                    otherQuestion.setAttribute("aria-expanded", "false");
-                }
+                item.classList.remove("active");
+
+                item.querySelector(".faq-question")
+                    .setAttribute("aria-expanded", "false");
+
             });
 
-            // Open selected FAQ
-            if (!wasOpen) {
-                item.classList.add("active");
+            // Toggle the selected FAQ
+
+            if (!isCurrentlyOpen) {
+
+                currentItem.classList.add("active");
+
                 question.setAttribute("aria-expanded", "true");
+
             }
 
         });
+
+    });
+
+
+    // AUTOMATIC FOOTER YEAR
+
+    const currentYear = document.getElementById("currentYear");
+
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
+
+
+    // SMOOTH SCROLL FOR NAVIGATION
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+
+        anchor.addEventListener("click", function (event) {
+
+            const targetId = anchor.getAttribute("href");
+
+            if (targetId.length > 1) {
+
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+
+                    event.preventDefault();
+
+                    targetElement.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                }
+
+            }
+
+        });
+
     });
 
 });
