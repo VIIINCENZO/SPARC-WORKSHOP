@@ -5,14 +5,13 @@
 ========================================== */
 
 :root {
-    --navy: #17365b;
-    --blue: #285b87;
+    --navy: #082747;
+    --navy-dark: #031d37;
     --gold: #d9ad48;
-    --light-blue: #edf3f9;
-    --light-grey: #f5f7f9;
-    --border: #e1e7ed;
-    --text: #202832;
     --white: #ffffff;
+    --light: #f4f6f9;
+    --text: #24384d;
+    --muted: #647386;
 }
 
 * {
@@ -28,15 +27,14 @@ html {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 17px;
-    line-height: 1.8;
     color: var(--text);
     background: var(--white);
+    line-height: 1.7;
 }
 
 img {
-    display: block;
     max-width: 100%;
+    display: block;
 }
 
 a {
@@ -44,52 +42,8 @@ a {
 }
 
 .container {
-    width: 91%;
-    max-width: 1200px;
+    width: min(1180px, 90%);
     margin: auto;
-}
-
-
-/* ==========================================
-   INSTITUTIONAL HEADER
-========================================== */
-
-.header {
-    background: white;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.institutional-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 85px;
-}
-
-.institution-logo {
-    flex: 1 1 0;
-    min-width: 0;
-    height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.institution-logo img {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 70px;
-    object-fit: contain;
-}
-
-.logo-divider {
-    width: 1px;
-    height: 48px;
-    background: #d9e0e7;
-    flex-shrink: 0;
 }
 
 
@@ -97,473 +51,302 @@ a {
    NAVIGATION
 ========================================== */
 
-.navbar {
-    background: var(--light-blue);
-    border-bottom: 1px solid var(--border);
+.header {
     position: sticky;
     top: 0;
     z-index: 1000;
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
 }
 
-.nav-inner {
-    position: relative;
+.navbar {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 19px;
+}
+
+.brand img {
+    width: 53px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.brand small {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
 }
 
 .nav-links {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 25px;
     list-style: none;
 }
 
 .nav-links a {
-    display: block;
-    padding: 13px 9px;
     color: var(--navy);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
-    transition: 0.2s;
+    transition: 0.3s;
 }
 
 .nav-links a:hover {
-    color: #a16e24;
-    background: white;
+    color: var(--gold);
 }
 
 .menu-toggle {
     display: none;
-    padding: 12px 0;
-    background: none;
+    background: var(--navy);
+    color: white;
     border: none;
-    color: var(--navy);
-    font-weight: 700;
+    border-radius: 5px;
+    padding: 9px 13px;
+    font-size: 20px;
     cursor: pointer;
-    font-size: 15px;
 }
 
 
 /* ==========================================
-   HERO SECTION
+   HERO
 ========================================== */
 
 .hero {
-    background: linear-gradient(
-        120deg,
-        #f8fafc,
-        #edf3f9
-    );
-    padding: 65px 0;
-    border-bottom: 1px solid var(--border);
+    min-height: 610px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,25,49,0.96),
+            rgba(3,25,49,0.72)
+        ),
+        url("campus-bg.jpg") center/cover no-repeat;
+
+    color: white;
 }
 
-.hero-inner {
-    display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: 38px;
+.hero-overlay {
+    min-height: 610px;
+    display: flex;
     align-items: center;
 }
 
-.hero-text {
-    max-width: 650px;
+.hero-content {
+    padding-top: 65px;
+    padding-bottom: 65px;
 }
 
-.workshop-title {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 18px;
-}
-
-.main-title {
-    display: block;
-    font-size: clamp(30px, 3.2vw, 43px);
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.25;
-    letter-spacing: 0.2px;
-}
-
-.subtitle-title {
-    display: block;
-    font-size: clamp(27px, 3vw, 37px);
+.eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    letter-spacing: 2px;
     font-weight: 700;
-    color: #bd891c;
-    line-height: 1.35;
+    font-size: 13px;
+    margin-bottom: 20px;
 }
 
-.gold-line {
-    width: 65px;
-    height: 4px;
-    background: var(--gold);
-    margin: 20px 0;
-}
-
-.hero-text h2 {
-    font-size: 22px;
-    color: var(--navy);
-    margin-bottom: 5px;
-    line-height: 1.5;
-}
-
-.location {
-    color: var(--text);
-    font-size: 16px;
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.2;
+    max-width: 850px;
     margin-bottom: 18px;
 }
 
-.hero-description {
-    color: #171717;
-    font-size: 18px;
-    line-height: 1.9;
+.hero h2 {
+    color: var(--gold);
+    font-size: clamp(20px, 3vw, 27px);
+    margin-bottom: 20px;
 }
 
-.hero-description p {
-    margin-bottom: 16px;
+.hero-content > p {
+    max-width: 690px;
+    color: #e0eaf4;
+    font-size: 17px;
 }
 
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 13px;
-    margin-top: 25px;
+    gap: 15px;
+    margin-top: 30px;
 }
-
-
-/* ==========================================
-   BUTTONS
-========================================== */
 
 .btn {
     display: inline-block;
-    padding: 12px 23px;
-    border: 1px solid transparent;
+    padding: 12px 24px;
     border-radius: 4px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
-    text-align: center;
-    transition: 0.25s;
+    transition: 0.3s;
 }
 
-.btn-primary {
-    background: var(--navy);
-    color: white;
-}
-
-.btn-primary:hover {
-    background: var(--blue);
-    transform: translateY(-2px);
-}
-
-.btn-secondary {
-    color: var(--navy);
-    background: white;
-    border-color: var(--navy);
-}
-
-.btn-secondary:hover {
-    background: var(--light-blue);
-    transform: translateY(-2px);
-}
-
-
-/* ==========================================
-   ACADEMIC PARTNERS
-========================================== */
-
-.collaboration-panel {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 16px;
-    box-shadow: 0 10px 35px rgba(23, 61, 99, 0.07);
-}
-
-.collaboration-heading {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.collaboration-heading h3 {
-    font-size: 23px;
-    color: var(--navy);
-    margin-top: 5px;
-}
-
-.heading-line {
-    width: 55px;
-    height: 3px;
+.btn-gold {
     background: var(--gold);
-    margin: 12px auto;
+    color: var(--navy-dark);
 }
 
-.collaboration-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+.btn-gold:hover {
+    background: #efc96c;
+    transform: translateY(-2px);
 }
 
-.collaboration-card {
-    min-width: 0;
-    text-align: center;
-    padding: 9px 6px;
-    border: 1px solid #e5eaf0;
-    background: #f8fafc;
-    border-radius: 8px;
-    transition: 0.25s;
+.btn-outline {
+    color: white;
+    border: 1px solid white;
 }
 
-.collaboration-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-    box-shadow: 0 7px 18px rgba(23, 61, 99, 0.08);
-}
-
-.collaboration-image {
-    width: 100%;
-    height: 115px;
-    overflow: hidden;
-    border-radius: 6px;
-    margin-bottom: 12px;
-    background: #e5edf5;
-}
-
-.collaboration-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s;
-}
-
-.collaboration-card:hover img {
-    transform: scale(1.05);
-}
-
-.collaboration-card h4 {
+.btn-outline:hover {
+    background: white;
     color: var(--navy);
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 5px;
 }
 
-.collaboration-card p {
-    color: var(--text);
-    font-size: 12px;
+.hero-date {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
 }
 
 
 /* ==========================================
-   GENERAL SECTIONS
+   COMMON SECTIONS
 ========================================== */
 
 .section {
-    padding: 75px 0;
+    padding: 85px 0;
 }
 
-.grey-bg {
-    background: var(--light-grey);
+.section-light {
+    background: var(--light);
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 42px;
+    margin-bottom: 50px;
+}
+
+.section-heading > span {
+    color: #b18b34;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .section-heading h2 {
     color: var(--navy);
-    font-size: 35px;
-    line-height: 1.4;
-    margin: 7px 0;
+    font-size: clamp(27px, 4vw, 36px);
+    margin: 8px 0 13px;
 }
 
-.section-heading p {
-    color: #252525;
-    font-size: 17px;
-    line-height: 1.7;
+.heading-line {
+    height: 3px;
+    width: 60px;
+    background: var(--gold);
+    margin: auto;
 }
 
 
 /* ==========================================
-   ABOUT SECTION
+   ABOUT
 ========================================== */
 
 .about-content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.about-content > p {
+    color: #536273;
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.about-highlights {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 25px;
-    align-items: stretch;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
 }
 
-.about-card,
-.participation-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 30px;
-    box-shadow: 0 5px 20px rgba(23, 54, 91, 0.04);
+.highlight-card {
+    padding: 28px;
+    background: var(--light);
+    border-bottom: 3px solid var(--gold);
+    border-radius: 6px;
 }
 
-.about-card h3,
-.participation-card h3 {
-    font-size: 23px;
+.highlight-card span {
+    color: var(--gold);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.highlight-card h3 {
     color: var(--navy);
-    margin-bottom: 17px;
+    font-size: 18px;
+    margin: 10px 0;
 }
 
-.about-card p {
-    font-size: 17px;
-    line-height: 1.9;
-    color: #202020;
-    margin-bottom: 17px;
-    text-align: justify;
-}
-
-.about-card p:last-child {
-    margin-bottom: 0;
-}
-
-.participant-list {
-    list-style: none;
-}
-
-.participant-list li {
-    font-size: 19px;
-    color: #202020;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.participant-list li:last-child {
-    border-bottom: none;
+.highlight-card p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 
+/* ==========================================
+   SPEAKERS
+========================================== */
 
-
-/* ================= INVITED SPEAKERS ================= */
-
-.speakers-section {
-    background: var(--white);
-    padding: 90px 0;
-}
-
-.speakers-grid {
+.speaker-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-    align-items: stretch;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
 .speaker-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    background: white;
+    border-radius: 8px;
     overflow: hidden;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
 }
 
-.speaker-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 18px 40px rgba(16, 45, 70, 0.13);
-}
-
-/* REDUCED SPEAKER IMAGE SIZE */
 .speaker-image {
-    width: 100%;
-    height: 240px;
-    overflow: hidden;
-    background: #eaf0f2;
+    height: 260px;
+    background: #e9edf2;
 }
 
 .speaker-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 25%;
-    transition: transform 0.5s ease;
-}
-
-.speaker-card:hover .speaker-image img {
-    transform: scale(1.045);
 }
 
 .speaker-info {
-    padding: 27px 20px 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-grow: 1;
-}
-
-.speaker-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: var(--teal);
-    background: var(--teal-light);
-    padding: 7px 14px;
-    border-radius: 30px;
-    margin-bottom: 16px;
+    padding: 22px;
 }
 
 .speaker-info h3 {
-    font-family: 'Playfair Display', serif;
     color: var(--navy);
-    font-size: 21px;
-    line-height: 1.4;
-    margin-bottom: 10px;
+    font-size: 19px;
 }
 
-.speaker-designation {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.speaker-institution {
-    font-size: 14px;
+.speaker-info p {
     color: var(--muted);
-    margin-top: 6px;
-    line-height: 1.6;
-    max-width: 260px;
-}
-
-/* TABLET */
-@media (max-width: 900px) {
-    .speakers-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px;
-    }
-
-    .speaker-image {
-        height: 230px;
-    }
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-    .speakers-section {
-        padding: 65px 0;
-    }
-
-    .speakers-grid {
-        grid-template-columns: 1fr;
-        max-width: 380px;
-        margin: auto;
-        gap: 25px;
-    }
-
-    .speaker-image {
-        height: 250px;
-    }
-
-    .speaker-info h3 {
-        font-size: 20px;
-    }
+    font-size: 14px;
 }
 
 
@@ -571,51 +354,46 @@ a {
    PROGRAMME
 ========================================== */
 
-.programme-box {
-    max-width: 850px;
-    margin: auto;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 30px;
-    box-shadow: 0 5px 20px rgba(23, 54, 91, 0.04);
+.programme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
 }
 
-.programme-day {
+.programme-card {
     display: flex;
     align-items: center;
     gap: 25px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 30px;
+    background: white;
+    border: 1px solid #e3e8ed;
+    border-radius: 8px;
 }
 
-.day-label {
+.programme-date {
+    min-width: 105px;
+    padding: 15px;
     background: var(--navy);
     color: white;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    padding: 12px 16px;
+    text-align: center;
     border-radius: 5px;
-    min-width: 95px;
-    text-align: center;
+    font-size: 12px;
 }
 
-.programme-day h3 {
+.programme-date strong {
+    display: block;
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.programme-card h3 {
     color: var(--navy);
-    font-size: 21px;
+    margin-bottom: 8px;
 }
 
-.programme-day p {
-    color: #4b5563;
-    font-size: 16px;
-}
-
-.programme-note {
-    padding-top: 20px;
-    color: #555;
-    text-align: center;
-    font-size: 15px;
+.programme-card p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 
@@ -624,146 +402,30 @@ a {
 ========================================== */
 
 .registration-section {
-    background: linear-gradient(
-        115deg,
-        #102d49,
-        #1d4770
-    );
+    background: var(--navy);
+}
+
+.registration-box {
+    text-align: center;
+    padding: 45px 20px;
     color: white;
-    padding: 65px 0;
-    overflow: hidden;
 }
 
-.registration-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    min-height: 220px;
-}
-
-.registration-content {
-    max-width: 620px;
-    position: relative;
-    z-index: 2;
-}
-
-.registration-accent {
-    width: 55px;
-    height: 4px;
-    background: var(--gold);
-    margin-bottom: 20px;
-}
-
-.registration-content h2 {
-    font-size: 36px;
-    color: white;
-    margin-bottom: 12px;
-}
-
-.registration-content p {
-    font-size: 18px;
-    color: #e7eef6;
-    margin-bottom: 25px;
-}
-
-.register-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-    padding: 15px 22px;
-    background: white;
-    color: var(--navy);
-    border-radius: 5px;
-    font-size: 17px;
+.registration-box > span {
+    color: var(--gold);
     font-weight: 700;
-    transition: 0.25s;
-    min-width: 190px;
+    letter-spacing: 2px;
+    font-size: 12px;
 }
 
-.register-button:hover {
-    background: var(--gold);
-    color: #102d49;
-    transform: translateY(-3px);
+.registration-box h2 {
+    font-size: 38px;
+    margin: 10px 0;
 }
 
-.register-arrow {
-    font-size: 22px;
-}
-
-.registration-art {
-    width: 230px;
-    height: 200px;
-    position: relative;
-    flex-shrink: 0;
-}
-
-.art-circle {
-    position: absolute;
-    border: 2px solid rgba(255,255,255,0.16);
-    border-radius: 50%;
-}
-
-.art-circle-one {
-    width: 185px;
-    height: 185px;
-    right: 0;
-    top: 0;
-}
-
-.art-circle-two {
-    width: 145px;
-    height: 145px;
-    right: 20px;
-    top: 20px;
-    border-color: rgba(217,173,72,0.6);
-}
-
-.art-circle-three {
-    width: 105px;
-    height: 105px;
-    right: 40px;
-    top: 40px;
-}
-
-.registration-symbol {
-    position: absolute;
-    width: 65px;
-    height: 80px;
-    top: 60px;
-    right: 60px;
-    border: 2px solid var(--gold);
-    border-radius: 7px;
-    background: rgba(255,255,255,0.08);
-    padding: 12px 8px;
-}
-
-.symbol-line {
-    display: block;
-    height: 3px;
-    width: 100%;
-    background: white;
-    margin-bottom: 9px;
-}
-
-.symbol-line.short {
-    width: 65%;
-}
-
-.symbol-check {
-    position: absolute;
-    right: -13px;
-    bottom: -15px;
-    width: 31px;
-    height: 31px;
-    display: grid;
-    place-items: center;
-    background: var(--gold);
-    color: var(--navy);
-    border-radius: 50%;
-    font-weight: bold;
-    font-size: 18px;
+.registration-box p {
+    color: #dce7f1;
+    margin-bottom: 25px;
 }
 
 
@@ -771,1629 +433,115 @@ a {
    VENUE
 ========================================== */
 
-.venue-section {
-    background: white;
-}
-
-.venue-heading {
-    margin-bottom: 40px;
-}
-
-.venue-heading p {
-    max-width: 700px;
-    margin: 10px auto 0;
-}
-
-.venue-layout {
+.venue-card {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 30px;
-    align-items: stretch;
-}
-
-.venue-details {
-    padding: 30px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 7px 25px rgba(23,54,91,0.06);
-}
-
-.venue-card-heading {
-    display: flex;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 22px;
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.venue-details h3 {
+    color: var(--navy);
+    font-size: 24px;
+    line-height: 1.4;
+    margin-bottom: 28px;
+}
+
+.venue-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 23px;
 }
 
 .venue-icon {
-    width: 45px;
-    height: 45px;
-    background: var(--light-blue);
-    color: var(--navy);
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    font-size: 25px;
-}
-
-.venue-card-heading h3 {
-    color: var(--navy);
-    font-size: 22px;
-}
-
-.venue-info-row {
-    display: grid;
-    grid-template-columns: 105px 1fr;
-    gap: 12px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-    align-items: start;
-}
-
-.venue-info-row:last-child {
-    border-bottom: none;
-}
-
-.venue-info-label {
-    font-weight: 700;
-    color: #344253;
-    font-size: 16px;
-}
-
-.venue-info-value {
-    color: #333;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-.map-button {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 20px;
-    border-radius: 5px;
-    background: var(--navy);
-    color: white;
-    font-size: 15px;
-    font-weight: 700;
-    transition: 0.25s;
-}
-
-.map-button:hover {
-    background: var(--blue);
-    transform: translateY(-2px);
-}
-
-.venue-map-wrapper {
-    position: relative;
-    min-height: 370px;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    box-shadow: 0 7px 25px rgba(23,54,91,0.06);
-}
-
-.venue-map-wrapper iframe {
-    width: 100%;
-    height: 100%;
-    min-height: 370px;
-    border: none;
-    display: block;
-}
-
-.map-top-label {
-    position: absolute;
-    z-index: 2;
-    top: 15px;
-    left: 15px;
-    padding: 8px 14px;
-    border-radius: 5px;
-    background: white;
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-}
-
-.map-dot {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    margin-right: 6px;
-    border-radius: 50%;
-    background: #d34b43;
-}
-
-
-/* ==========================================
-   FREQUENTLY ASKED QUESTIONS
-========================================== */
-
-.faq-section {
-    background: var(--light-grey);
-}
-
-.faq-container {
-    max-width: 900px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.faq-item {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    overflow: hidden;
-    box-shadow: 0 4px 16px rgba(23,54,91,0.04);
-    transition: border-color 0.25s, box-shadow 0.25s;
-}
-
-.faq-item[open] {
-    border-color: var(--gold);
-    box-shadow: 0 7px 20px rgba(23,54,91,0.07);
-}
-
-.faq-item summary {
-    position: relative;
-    cursor: pointer;
-    list-style: none;
-    padding: 21px 60px 21px 25px;
-    color: var(--navy);
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.6;
-}
-
-.faq-item summary::-webkit-details-marker {
-    display: none;
-}
-
-.faq-item summary::after {
-    content: "+";
-    position: absolute;
-    right: 25px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 29px;
-    height: 29px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--light-blue);
-    color: var(--navy);
-    font-size: 22px;
-    font-weight: 400;
-    transition: 0.25s;
-}
-
-.faq-item[open] summary::after {
-    content: "−";
-    background: var(--navy);
-    color: white;
-}
-
-.faq-answer {
-    padding: 0 25px 22px;
-    border-top: 1px solid #edf0f3;
-}
-
-.faq-answer p {
-    padding-top: 17px;
-    color: #333;
-    font-size: 17px;
-    line-height: 1.8;
-}
-
-
-/* ==========================================
-   FOOTER
-========================================== */
-
-.footer {
-    background: #18364f;
-    color: white;
-    padding: 40px 0 25px;
-    text-align: center;
-}
-
-.footer h3 {
-    font-size: 22px;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-}
-
-.footer p {
-    font-size: 14px;
-    color: #e1eaf3;
-    margin-bottom: 5px;
-}
-
-.footer-line {
-    width: 100%;
-    height: 1px;
-    background: rgba(255,255,255,0.25);
-    margin: 25px 0;
-}
-
-.footer-note {
-    margin-top: 8px;
-}
-
-
-/* ==========================================
-   RESPONSIVE DESIGN - TABLETS
-========================================== */
-
-@media (max-width: 900px) {
-
-    .hero-inner {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-text {
-        max-width: 100%;
-    }
-
-    .collaboration-panel {
-        max-width: 700px;
-        width: 100%;
-        margin: auto;
-    }
-
-    .venue-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .venue-map-wrapper {
-        min-height: 330px;
-    }
-
-    .venue-map-wrapper iframe {
-        min-height: 330px;
-    }
-
-}
-
-
-/* ==========================================
-   RESPONSIVE DESIGN - MOBILE
-========================================== */
-
-@media (max-width: 768px) {
-
-    body {
-        font-size: 16px;
-    }
-
-    .container {
-        width: 92%;
-    }
-
-    .header {
-        padding: 8px 0;
-    }
-
-    .institutional-header {
-        gap: 6px;
-        min-height: 55px;
-    }
-
-    .institution-logo {
-        height: 50px;
-    }
-
-    .institution-logo img {
-        max-height: 45px;
-    }
-
-    .logo-divider {
-        height: 30px;
-    }
-
-    .navbar {
-        position: sticky;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: white;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 8px 15px;
-        border: 1px solid var(--border);
-        box-shadow: 0 8px 18px rgba(0,0,0,0.08);
-    }
-
-    .nav-links.show {
-        display: flex;
-    }
-
-    .nav-links a {
-        padding: 11px 12px;
-        border-bottom: 1px solid #edf0f3;
-    }
-
-    .hero {
-        padding: 45px 0;
-    }
-
-    .main-title {
-        font-size: 31px;
-    }
-
-    .subtitle-title {
-        font-size: 27px;
-    }
-
-    .hero-description {
-        font-size: 16px;
-    }
-
-    .collaboration-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-    }
-
-    .collaboration-image {
-        height: 90px;
-    }
-
-    .collaboration-card h4 {
-        font-size: 11px;
-    }
-
-    .collaboration-card p {
-        font-size: 10px;
-    }
-
-    .section {
-        padding: 55px 0;
-    }
-
-    .section-heading h2 {
-        font-size: 29px;
-    }
-
-    .about-content {
-        grid-template-columns: 1fr;
-    }
-
-    .about-card,
-    .participation-card {
-        padding: 23px;
-    }
-
-    .people-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px;
-    }
-
-    .person-card {
-        padding: 16px 10px;
-    }
-
-    .person-photo {
-        width: 125px;
-        height: 145px;
-    }
-
-    .person-card h3 {
-        font-size: 16px;
-    }
-
-    .person-institution {
-        font-size: 13px;
-    }
-
-    .registration-container {
-        min-height: auto;
-    }
-
-    .registration-content h2 {
-        font-size: 30px;
-    }
-
-    .registration-art {
-        width: 140px;
-        transform: scale(0.75);
-        transform-origin: center;
-    }
-
-    .venue-details {
-        padding: 22px;
-    }
-
-    .venue-info-row {
-        grid-template-columns: 90px 1fr;
-        gap: 8px;
-    }
-
-    .faq-item summary {
-        font-size: 16px;
-        padding: 17px 52px 17px 18px;
-    }
-
-    .faq-answer {
-        padding: 0 18px 18px;
-    }
-
-    .faq-answer p {
-        font-size: 15px;
-    }
-
-}
-
-
-/* ==========================================
-   SMALL MOBILE SCREENS
-========================================== */
-
-@media (max-width: 480px) {
-
-    .institutional-header {
-        gap: 4px;
-    }
-
-    .institution-logo img {
-        max-height: 37px;
-    }
-
-    .logo-divider {
-        height: 25px;
-    }
-
-    .main-title {
-        font-size: 27px;
-    }
-
-    .subtitle-title {
-        font-size: 24px;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .collaboration-panel {
-        padding: 18px 8px;
-    }
-
-    .collaboration-image {
-        height: 75px;
-    }
-
-    .collaboration-card {
-        padding: 6px 3px;
-    }
-
-    .collaboration-card h4 {
-        font-size: 10px;
-    }
-
-    .people-grid {
-        grid-template-columns: 1fr;
-        max-width: 340px;
-    }
-
-    .person-photo {
-        width: 150px;
-        height: 165px;
-    }
-
-    .programme-box {
-        padding: 18px;
-    }
-
-    .programme-day {
-        gap: 12px;
-    }
-
-    .day-label {
-        min-width: 75px;
-        padding: 10px 8px;
-        font-size: 11px;
-    }
-
-    .programme-day h3 {
-        font-size: 17px;
-    }
-
-    .programme-day p {
-        font-size: 14px;
-    }
-
-    .registration-art {
-        display: none;
-    }
-
-    .registration-container {
-        display: block;
-    }
-
-    .venue-info-row {
-        grid-template-columns: 1fr;
-        gap: 2px;
-    }
-
-    .venue-map-wrapper,
-    .venue-map-wrapper iframe {
-        min-height: 280px;
-    }
-
-    .footer h3 {
-        font-size: 18px;
-    }
-
-}
-
-/* ==========================================
-   SPEAKER IMAGE FIX – FULL FACE VISIBILITY
-========================================== */
-
-.speaker-image {
-    width: 100%;
-    height: 260px !important;
-    overflow: hidden;
-    background: #f5f7f9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.speaker-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain !important;
-    object-position: center center !important;
-    display: block;
-    transition: none !important;
-}
-
-/* Disable image zoom on hover to prevent cropping */
-.speaker-card:hover .speaker-image img {
-    transform: none !important;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-    .speaker-image {
-        height: 240px !important;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .speaker-image {
-        height: 250px !important;
-    }
-}
-
-/* ==========================================
-   SPARC HERO & ACADEMIC PARTNERS ENHANCEMENT
-========================================== */
-
-/* University name below workshop title */
-.hero-text h2 {
-    font-size: 25px;
-    font-weight: 700;
-    line-height: 1.5;
-    margin-top: 4px;
-    margin-bottom: 5px;
-}
-
-/* Academic Partners main box */
-.collaboration-panel {
-    padding: 32px 22px;
-    border-radius: 14px;
-    box-shadow: 0 12px 35px rgba(23, 54, 91, 0.09);
-}
-
-/* Academic Partners heading */
-.collaboration-heading {
-    margin-bottom: 25px;
-}
-
-.collaboration-heading h3 {
-    font-size: 27px;
-    font-weight: 700;
-}
-
-/* Keep all three partner cards horizontally */
-.collaboration-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 13px;
-}
-
-/* Individual partner cards */
-.collaboration-card {
-    padding: 12px 9px;
-    border-radius: 10px;
-    min-width: 0;
-}
-
-/* Larger campus photographs */
-.collaboration-image {
-    width: 100%;
-    height: 155px;
-    margin-bottom: 14px;
-    border-radius: 7px;
-    overflow: hidden;
-}
-
-.collaboration-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-/* Partner institution names */
-.collaboration-card h4 {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.5;
-    margin-bottom: 7px;
-    color: var(--navy);
-}
-
-/* Partner locations */
-.collaboration-card p {
-    font-size: 14px;
-    line-height: 1.5;
-    color: #404b57;
-}
-
-/* Tablet adjustments */
-@media (max-width: 900px) {
-    .collaboration-panel {
-        padding: 28px 20px;
-    }
-
-    .collaboration-image {
-        height: 150px;
-    }
-
-    .collaboration-card h4 {
-        font-size: 14px;
-    }
-
-    .collaboration-card p {
-        font-size: 13px;
-    }
-}
-
-/* Mobile adjustments - retain horizontal cards */
-@media (max-width: 600px) {
-    .hero-text h2 {
-        font-size: 22px;
-    }
-
-    .collaboration-panel {
-        padding: 22px 10px;
-    }
-
-    .collaboration-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
-    }
-
-    .collaboration-image {
-        height: 95px;
-    }
-
-    .collaboration-card {
-        padding: 8px 4px;
-    }
-
-    .collaboration-card h4 {
-        font-size: 11px;
-    }
-
-    .collaboration-card p {
-        font-size: 10px;
-    }
-}
-
-/* ==========================================
-   SPARC INTERNATIONAL WORKSHOP
-   PREMIUM CONFERENCE FOOTER - OPTION 3
-========================================== */
-
-.sparc-footer {
-    position: relative;
-    color: #ffffff;
-
-    background-color: #082747;
-
-    background-image:
-        linear-gradient(
-            115deg,
-            rgba(5, 29, 54, 0.96),
-            rgba(12, 48, 79, 0.93)
-        ),
-        url("./nfsu-campus.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    border-top: 4px solid #d9ad48;
-}
-
-
-/* FOOTER INNER OVERLAY */
-
-.sparc-footer-overlay {
-    padding: 65px 0 0;
-}
-
-
-/* ==========================================
-   BRAND SECTION
-========================================== */
-
-.sparc-footer-brand {
-    max-width: 720px;
-    margin-bottom: 45px;
-}
-
-.sparc-footer-accent {
-    width: 65px;
-    height: 4px;
-    background: #d9ad48;
-    margin-bottom: 22px;
-}
-
-.sparc-footer-brand h2 {
-    color: #ffffff;
-    font-size: 27px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    line-height: 1.4;
-    margin-bottom: 8px;
-}
-
-.sparc-footer-brand h3 {
-    color: #e0b74f;
-    font-size: 19px;
-    font-weight: 600;
-    margin-bottom: 13px;
-}
-
-.sparc-footer-brand p {
-    color: #d8e3ed;
-    font-size: 15px;
-    line-height: 1.8;
-    max-width: 650px;
-}
-
-
-/* ==========================================
-   FOUR COLUMN LAYOUT
-========================================== */
-
-.sparc-footer-grid {
-    display: grid;
-
-    grid-template-columns:
-        1fr 1fr 1.3fr 1.15fr;
-
-    gap: 35px;
-
-    padding: 35px 0 45px;
-
-    border-top: 1px solid rgba(255,255,255,0.18);
-}
-
-
-/* FOOTER COLUMN */
-
-.sparc-footer-column {
-    min-width: 0;
-}
-
-.sparc-footer-column h4 {
-    color: #e0b74f;
-
-    font-size: 15px;
-    font-weight: 800;
-
-    letter-spacing: 0.7px;
-
-    margin-bottom: 22px;
-
-    position: relative;
-    padding-bottom: 11px;
-}
-
-.sparc-footer-column h4::after {
-    content: "";
-
-    position: absolute;
-
-    bottom: 0;
-    left: 0;
-
-    width: 35px;
-    height: 2px;
-
-    background: #d9ad48;
-}
-
-
-/* FOOTER LINKS */
-
-.sparc-footer-column ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.sparc-footer-column li {
-    margin-bottom: 12px;
-}
-
-.sparc-footer-column li a {
-    color: #e1eaf2;
-
-    font-size: 14px;
-
-    text-decoration: none;
-
-    transition: color 0.25s,
-                padding-left 0.25s;
-}
-
-.sparc-footer-column li a::before {
-    content: "›";
-    color: #d9ad48;
-    margin-right: 9px;
-    font-weight: bold;
-}
-
-.sparc-footer-column li a:hover {
-    color: #e0b74f;
-    padding-left: 5px;
-}
-
-
-/* ==========================================
-   ACADEMIC PARTNER LOGOS
-========================================== */
-
-.sparc-footer-logos {
-    display: flex;
-    flex-direction: column;
-    gap: 17px;
-}
-
-.sparc-footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.sparc-footer-logo img {
-    width: 65px;
+    width: 43px;
     height: 43px;
-
-    object-fit: contain;
-
-    padding: 4px;
-
-    background: #ffffff;
-    border-radius: 4px;
-}
-
-.sparc-footer-logo span {
-    color: #e1eaf2;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    line-height: 1.5;
-}
-
-
-/* ==========================================
-   CONTACT / VENUE
-========================================== */
-
-.sparc-contact-item {
+    min-width: 43px;
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-
-    margin-bottom: 19px;
-}
-
-.sparc-contact-icon {
-    display: flex;
-
     align-items: center;
     justify-content: center;
-
-    flex-shrink: 0;
-
-    width: 35px;
-    height: 35px;
-
-    background: #d9ad48;
-    color: #082747;
-
-    border-radius: 3px;
-
-    font-size: 19px;
-    font-weight: bold;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 6px;
 }
 
-.sparc-contact-item p {
-    color: #e1eaf2;
+.venue-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
-    font-size: 13px;
+.venue-detail-row strong {
+    color: var(--navy);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.venue-detail-row p {
+    color: var(--muted);
+    font-size: 14px;
     line-height: 1.7;
 }
 
-.sparc-contact-item strong {
-    color: #ffffff;
+.venue-image {
+    height: 100%;
+    min-height: 330px;
 }
 
-.sparc-footer-map {
-    display: inline-block;
-
-    margin-top: 4px;
-
-    padding: 9px 13px;
-
-    border: 1px solid #d9ad48;
-    border-radius: 3px;
-
-    color: #e0b74f;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    transition: 0.25s;
-}
-
-.sparc-footer-map:hover {
-    background: #d9ad48;
-    color: #082747;
-}
-
-
-/* ==========================================
-   COPYRIGHT BOTTOM BAR
-========================================== */
-
-.sparc-footer-bottom {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 20px;
-
-    padding: 22px 0;
-
-    border-top: 1px solid rgba(255,255,255,0.2);
-
-    background: rgba(2, 19, 37, 0.45);
-}
-
-.sparc-footer-copyright p {
-    color: #d5e0e9;
-
-    font-size: 12px;
-    line-height: 1.8;
-
-    margin: 0;
-}
-
-.sparc-back-top {
-    color: #e0b74f;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    white-space: nowrap;
-
-    transition: 0.25s;
-}
-
-.sparc-back-top:hover {
-    color: #ffffff;
-}
-
-
-/* ==========================================
-   TABLET RESPONSIVENESS
-========================================== */
-
-@media (max-width: 900px) {
-
-    .sparc-footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 35px;
-    }
-
-    .sparc-footer-brand {
-        max-width: 100%;
-    }
-
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVENESS
-========================================== */
-
-@media (max-width: 600px) {
-
-    .sparc-footer-overlay {
-        padding-top: 45px;
-    }
-
-    .sparc-footer-brand {
-        margin-bottom: 30px;
-    }
-
-    .sparc-footer-brand h2 {
-        font-size: 21px;
-    }
-
-    .sparc-footer-brand h3 {
-        font-size: 16px;
-    }
-
-    .sparc-footer-brand p {
-        font-size: 14px;
-    }
-
-    .sparc-footer-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-
-        padding: 30px 0;
-    }
-
-    .sparc-footer-column h4 {
-        margin-bottom: 17px;
-    }
-
-    .sparc-footer-logos {
-        gap: 14px;
-    }
-
-    .sparc-footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .sparc-footer-copyright p {
-        font-size: 11px;
-    }
-
-}
-
-/* UPDATED VENUE LOCATION ICON */
-
-.venue-icon svg {
-    width: 25px;
-    height: 25px;
-    fill: none;
-    stroke: var(--navy);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* ==========================================
-   FINAL FOOTER AND VENUE ICON STYLING
-========================================== */
-
-
-/* FOOTER DESCRIPTION */
-
-.sparc-footer-brand {
-    max-width: 850px;
-    margin-bottom: 45px;
-}
-
-.sparc-footer-brand p {
-    color: #dce7f1;
-    font-size: 15px;
-    line-height: 1.9;
-    margin: 0;
-    max-width: 750px;
-}
-
-
-/* FOOTER LOCATION AND DATE ICONS */
-
-.sparc-contact-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    width: 40px;
-    height: 40px;
-
-    background: #d9ad48;
-    color: #082747;
-
-    border-radius: 5px;
-}
-
-.sparc-contact-icon svg {
-    width: 23px;
-    height: 23px;
-
-    fill: none;
-    stroke: #082747;
-
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-
-/* FOOTER CONTACT ALIGNMENT */
-
-.sparc-contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    margin-bottom: 22px;
-}
-
-.sparc-contact-item p {
-    color: #e1eaf2;
-    font-size: 13px;
-    line-height: 1.8;
-    margin: 0;
-}
-
-.sparc-contact-item strong {
-    color: #ffffff;
-}
-
-
-/* VENUE MAIN ICON */
-
-.venue-icon svg {
-    width: 25px;
-    height: 25px;
-
-    fill: none;
-    stroke: #082747;
-
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-
-/* VENUE LOCATION AND DATE ICONS */
-
-.venue-info-row-icon {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    margin-bottom: 18px;
-}
-
-.venue-info-icon {
-    width: 38px;
-    height: 38px;
-
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #d9ad48;
-    border-radius: 5px;
-}
-
-.venue-info-icon svg {
-    width: 21px;
-    height: 21px;
-
-    fill: none;
-    stroke: #082747;
-
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.venue-info-content {
-    flex: 1;
-    min-width: 0;
-}
-
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-
-    .sparc-footer-brand {
-        margin-bottom: 30px;
-    }
-
-    .sparc-contact-icon {
-        width: 36px;
-        height: 36px;
-    }
-
-    .sparc-contact-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    .venue-info-icon {
-        width: 34px;
-        height: 34px;
-    }
-
-    .venue-info-icon svg {
-        width: 19px;
-        height: 19px;
-    }
-
-}
-
-/* ==========================================
-   FINAL FOOTER DESIGN
-========================================== */
-
-.sparc-footer {
-    position: relative;
-    background-color: #082747;
-    background-image:
-        linear-gradient(
-            rgba(3, 30, 56, 0.94),
-            rgba(3, 30, 56, 0.94)
-        ),
-        url("./campus-bg.jpg");
-
-    background-size: cover;
-    background-position: center;
-    border-top: 3px solid #d9ad48;
-}
-
-.sparc-footer-overlay {
-    padding: 65px 0 25px;
-}
-
-.sparc-footer-grid {
-    display: grid;
-    grid-template-columns:
-        1fr 1fr 1.25fr 1.2fr;
-
-    gap: 45px;
-    align-items: start;
-}
-
-.sparc-footer-column {
-    min-width: 0;
-}
-
-.sparc-footer-column h4 {
-    color: #e0b94f;
-    font-size: 16px;
-    font-weight: 700;
-    margin: 0 0 28px;
-    position: relative;
-    padding-bottom: 13px;
-}
-
-.sparc-footer-column h4::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 38px;
-    height: 2px;
-    background: #d9ad48;
-}
-
-.sparc-footer-column ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.sparc-footer-column ul li {
-    margin-bottom: 17px;
-}
-
-.sparc-footer-column ul li a {
-    color: #e0eaf3;
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.3s ease;
-}
-
-.sparc-footer-column ul li a::before {
-    content: "›";
-    color: #d9ad48;
-    font-weight: bold;
-    margin-right: 12px;
-}
-
-.sparc-footer-column ul li a:hover {
-    color: #e0b94f;
-}
-
-
-/* ==========================================
-   ACADEMIC PARTNER LOGOS
-========================================== */
-
-.sparc-footer-logos {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.sparc-footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 49px;
-}
-
-.sparc-footer-logo img {
-    width: 70px;
-    height: 47px;
-    padding: 5px;
-    object-fit: contain;
-    background: #ffffff;
-    border-radius: 5px;
-    flex-shrink: 0;
-}
-
-.sparc-footer-logo span {
-    color: #e0eaf3;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-
-/* ==========================================
-   INSTITUTION, VENUE AND DATE
-========================================== */
-
-.sparc-contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    margin-bottom: 19px;
-}
-
-.sparc-contact-icon {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #d9ad48;
-    border-radius: 5px;
-}
-
-.sparc-contact-icon svg {
-    width: 22px;
-    height: 22px;
-
-    fill: none;
-    stroke: #082747;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.sparc-contact-item p {
-    color: #e0eaf3;
-    font-size: 13px;
-    line-height: 1.75;
-    margin: 0;
-    padding-top: 2px;
-}
-
-.sparc-contact-item strong {
-    color: #ffffff;
-    font-size: 14px;
-}
-
-
-/* GOOGLE MAPS BUTTON */
-
-.sparc-footer-map {
-    display: inline-block;
-    margin-top: 3px;
-    padding: 12px 15px;
-
-    color: #e0b94f;
-    border: 1px solid #d9ad48;
-    border-radius: 4px;
-
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-
-    transition: all 0.3s ease;
-}
-
-.sparc-footer-map:hover {
-    background: #d9ad48;
-    color: #082747;
-}
-
-
-/* ==========================================
-   FOOTER COPYRIGHT
-========================================== */
-
-.sparc-footer-bottom {
-    margin-top: 55px;
-    padding-top: 25px;
-
-    border-top: 1px solid rgba(255,255,255,0.18);
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-.sparc-footer-copyright p {
-    color: #dce7f1;
-    font-size: 12px;
-    line-height: 1.8;
-    margin: 0 0 3px;
-}
-
-.sparc-back-top {
-    color: #e0b94f;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-
-/* ==========================================
-   FAQ ACCORDION - NEW ITEM
-========================================== */
-
-.faq-item .faq-question {
+.venue-image img {
+    height: 100%;
     width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
+    object-fit: cover;
+    border-radius: 8px;
+}
 
-    padding: 22px 26px;
-
-    border: none;
-    background: #ffffff;
-    color: #193858;
-
-    font-size: 18px;
+.map-link {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 11px 16px;
+    color: #b18b34;
     font-weight: 700;
-    text-align: left;
-    cursor: pointer;
+    font-size: 13px;
+    border-radius: 4px;
+    transition: 0.3s;
 }
 
-.faq-item .faq-icon {
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: #edf3f9;
-    border-radius: 50%;
-    font-size: 22px;
-}
-
-.faq-item .faq-answer {
-    display: none;
-    padding: 5px 26px 22px;
-    background: #ffffff;
-    color: #333333;
-    line-height: 1.8;
-}
-
-.faq-item.active .faq-answer {
-    display: block;
-}
-
-.faq-item.active .faq-icon {
-    transform: rotate(45deg);
+.map-link:hover {
+    background: var(--gold);
+    color: var(--navy);
 }
 
 
 /* ==========================================
-   RESPONSIVE DESIGN
+   FAQ
 ========================================== */
 
-@media (max-width: 900px) {
-
-    .sparc-footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 40px 30px;
-    }
-
+.faq-container {
+    max-width: 960px;
+    margin: auto;
 }
-
-@media (max-width: 600px) {
-
-    .sparc-footer-overlay {
-        padding: 45px 0 20px;
-    }
-
-    .sparc-footer-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .sparc-footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-top: 35px;
-    }
-
-    .sparc-contact-icon {
-        width: 36px;
-        height: 36px;
-    }
-
-    .sparc-footer-column h4 {
-        margin-bottom: 22px;
-    }
-
-    .faq-item .faq-question {
-        padding: 18px;
-        font-size: 15px;
-    }
-
-}
-
-/* ==========================================
-   FAQ ACCORDION - FINAL FIX
-========================================== */
 
 .faq-item {
-    background: #ffffff;
-    border: 1px solid #e0e7ee;
+    background: white;
+    border: 1px solid #e0e6ed;
     border-radius: 10px;
     margin-bottom: 16px;
     overflow: hidden;
+    transition: border-color 0.3s;
+}
+
+.faq-item.active {
+    border-color: #2685d8;
 }
 
 .faq-question {
@@ -2406,7 +554,7 @@ a {
     justify-content: space-between;
     gap: 15px;
 
-    background: #ffffff;
+    background: white;
     border: none;
 
     color: #193858;
@@ -2427,29 +575,24 @@ a {
     justify-content: center;
 
     background: #edf3f9;
-    color: #193858;
+    color: var(--navy);
 
     border-radius: 50%;
     font-size: 22px;
+    line-height: 1;
 }
 
 .faq-answer {
     display: none;
     padding: 5px 26px 24px;
-
-    background: #ffffff;
-    color: #333333;
-
+    color: #333;
     font-size: 16px;
     line-height: 1.9;
 }
 
 .faq-item.active .faq-answer {
     display: block;
-}
-
-.faq-item.active {
-    border-color: #2685d8;
+    animation: faqOpen 0.25s ease;
 }
 
 .faq-answer p {
@@ -2460,7 +603,311 @@ a {
     margin-bottom: 0;
 }
 
-@media (max-width: 600px) {
+@keyframes faqOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    background:
+        linear-gradient(
+            rgba(3,25,49,0.96),
+            rgba(3,25,49,0.96)
+        ),
+        url("campus-bg.jpg") center/cover no-repeat;
+
+    color: white;
+    border-top: 3px solid var(--gold);
+    padding-top: 65px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr 1.3fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.footer-column {
+    min-width: 0;
+}
+
+.footer-column h3 {
+    position: relative;
+    color: var(--gold);
+    font-size: 15px;
+    margin-bottom: 28px;
+    padding-bottom: 13px;
+}
+
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 38px;
+    background: var(--gold);
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 14px;
+}
+
+.footer-column ul a {
+    color: #dce7f1;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.footer-column ul a::before {
+    content: "›";
+    color: var(--gold);
+    margin-right: 10px;
+}
+
+.footer-column ul a:hover {
+    color: var(--gold);
+}
+
+
+/* PARTNER LOGOS */
+
+.partner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.partner {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.partner img {
+    width: 70px;
+    height: 48px;
+    object-fit: contain;
+    background: white;
+    padding: 5px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.partner span {
+    color: #e0eaf3;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
+/* FOOTER CONTACT */
+
+.footer-contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.footer-icon {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--gold);
+    border-radius: 5px;
+    color: var(--navy);
+}
+
+.footer-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.footer-contact-row p {
+    color: #e0eaf3;
+    font-size: 12px;
+    line-height: 1.8;
+    padding-top: 2px;
+}
+
+.footer-contact-row strong {
+    color: white;
+    font-size: 13px;
+}
+
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    margin-top: 50px;
+    padding: 23px 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-bottom p {
+    color: #dce7f1;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.back-top {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 12px 5%;
+        background: white;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 12px 0;
+        font-size: 14px;
+        border-bottom: 1px solid #edf0f3;
+    }
+
+    .hero,
+    .hero-overlay {
+        min-height: 530px;
+    }
+
+    .about-highlights,
+    .speaker-grid,
+    .programme-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .venue-card {
+        grid-template-columns: 1fr;
+    }
+
+    .venue-image {
+        min-height: 250px;
+        max-height: 320px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .brand img {
+        width: 43px;
+        height: 48px;
+    }
+
+    .hero-date {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .programme-card {
+        align-items: flex-start;
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .programme-date {
+        min-width: 85px;
+        padding: 10px;
+    }
+
+    .venue-card {
+        padding: 20px;
+    }
 
     .faq-question {
         min-height: 65px;
@@ -2471,6 +918,17 @@ a {
     .faq-answer {
         padding: 5px 16px 20px;
         font-size: 14px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
     }
 
 }
