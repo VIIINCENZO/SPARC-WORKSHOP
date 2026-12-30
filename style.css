@@ -2059,3 +2059,327 @@ a {
     }
 
 }
+
+/* ==========================================
+   FINAL FOOTER DESIGN
+========================================== */
+
+.sparc-footer {
+    position: relative;
+    background-color: #082747;
+    background-image:
+        linear-gradient(
+            rgba(3, 30, 56, 0.94),
+            rgba(3, 30, 56, 0.94)
+        ),
+        url("./campus-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    border-top: 3px solid #d9ad48;
+}
+
+.sparc-footer-overlay {
+    padding: 65px 0 25px;
+}
+
+.sparc-footer-grid {
+    display: grid;
+    grid-template-columns:
+        1fr 1fr 1.25fr 1.2fr;
+
+    gap: 45px;
+    align-items: start;
+}
+
+.sparc-footer-column {
+    min-width: 0;
+}
+
+.sparc-footer-column h4 {
+    color: #e0b94f;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 28px;
+    position: relative;
+    padding-bottom: 13px;
+}
+
+.sparc-footer-column h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 38px;
+    height: 2px;
+    background: #d9ad48;
+}
+
+.sparc-footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sparc-footer-column ul li {
+    margin-bottom: 17px;
+}
+
+.sparc-footer-column ul li a {
+    color: #e0eaf3;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.sparc-footer-column ul li a::before {
+    content: "›";
+    color: #d9ad48;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.sparc-footer-column ul li a:hover {
+    color: #e0b94f;
+}
+
+
+/* ==========================================
+   ACADEMIC PARTNER LOGOS
+========================================== */
+
+.sparc-footer-logos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sparc-footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 49px;
+}
+
+.sparc-footer-logo img {
+    width: 70px;
+    height: 47px;
+    padding: 5px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.sparc-footer-logo span {
+    color: #e0eaf3;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   INSTITUTION, VENUE AND DATE
+========================================== */
+
+.sparc-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 19px;
+}
+
+.sparc-contact-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #d9ad48;
+    border-radius: 5px;
+}
+
+.sparc-contact-icon svg {
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+    stroke: #082747;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sparc-contact-item p {
+    color: #e0eaf3;
+    font-size: 13px;
+    line-height: 1.75;
+    margin: 0;
+    padding-top: 2px;
+}
+
+.sparc-contact-item strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+
+/* GOOGLE MAPS BUTTON */
+
+.sparc-footer-map {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 12px 15px;
+
+    color: #e0b94f;
+    border: 1px solid #d9ad48;
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.sparc-footer-map:hover {
+    background: #d9ad48;
+    color: #082747;
+}
+
+
+/* ==========================================
+   FOOTER COPYRIGHT
+========================================== */
+
+.sparc-footer-bottom {
+    margin-top: 55px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255,255,255,0.18);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.sparc-footer-copyright p {
+    color: #dce7f1;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 3px;
+}
+
+.sparc-back-top {
+    color: #e0b94f;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   FAQ ACCORDION - NEW ITEM
+========================================== */
+
+.faq-item .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 22px 26px;
+
+    border: none;
+    background: #ffffff;
+    color: #193858;
+
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-item .faq-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #edf3f9;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.faq-item .faq-answer {
+    display: none;
+    padding: 5px 26px 22px;
+    background: #ffffff;
+    color: #333333;
+    line-height: 1.8;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .sparc-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 30px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .sparc-footer-overlay {
+        padding: 45px 0 20px;
+    }
+
+    .sparc-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .sparc-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 35px;
+    }
+
+    .sparc-contact-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .sparc-footer-column h4 {
+        margin-bottom: 22px;
+    }
+
+    .faq-item .faq-question {
+        padding: 18px;
+        font-size: 15px;
+    }
+
+}
