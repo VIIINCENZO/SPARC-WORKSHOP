@@ -2383,3 +2383,94 @@ a {
     }
 
 }
+
+/* ==========================================
+   FAQ ACCORDION - FINAL FIX
+========================================== */
+
+.faq-item {
+    background: #ffffff;
+    border: 1px solid #e0e7ee;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    min-height: 76px;
+    padding: 20px 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background: #ffffff;
+    border: none;
+
+    color: #193858;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.faq-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf3f9;
+    color: #193858;
+
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.faq-answer {
+    display: none;
+    padding: 5px 26px 24px;
+
+    background: #ffffff;
+    color: #333333;
+
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.faq-item.active {
+    border-color: #2685d8;
+}
+
+.faq-answer p {
+    margin-bottom: 17px;
+}
+
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+
+    .faq-question {
+        min-height: 65px;
+        padding: 16px;
+        font-size: 15px;
+    }
+
+    .faq-answer {
+        padding: 5px 16px 20px;
+        font-size: 14px;
+    }
+
+}
