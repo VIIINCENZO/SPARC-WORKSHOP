@@ -1,25 +1,31 @@
 
 /* ==========================================
-   SPARC WORKSHOP WEBSITE JAVASCRIPT
-   CLEAN AND CORRECTED VERSION
+   SPARC INTERNATIONAL WORKSHOP
+   COMPLETE WEBSITE JAVASCRIPT
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // COPYRIGHT YEAR
-    const year = document.getElementById("year");
+    /* ======================================
+       AUTOMATIC COPYRIGHT YEAR
+    ====================================== */
 
-    if (year) {
-        year.textContent = new Date().getFullYear();
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
     }
 
-    // MOBILE NAVIGATION
+
+    /* ======================================
+       MOBILE NAVIGATION
+    ====================================== */
+
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
     if (menuToggle && navLinks) {
 
-        // OPEN AND CLOSE MENU
         menuToggle.addEventListener("click", function () {
 
             const isOpen = navLinks.classList.toggle("show");
@@ -29,13 +35,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 String(isOpen)
             );
 
-            menuToggle.textContent = isOpen
-                ? "✕ Close"
-                : "☰ Menu";
+            menuToggle.textContent = isOpen ? "✕" : "☰";
 
         });
 
-        // CLOSE MENU AFTER CLICKING A LINK
+
+        // Close menu after selecting a navigation link
+
         navLinks.querySelectorAll("a").forEach(function (link) {
 
             link.addEventListener("click", function () {
@@ -47,22 +53,21 @@ document.addEventListener("DOMContentLoaded", function () {
                     "false"
                 );
 
-                menuToggle.textContent = "☰ Menu";
+                menuToggle.textContent = "☰";
 
             });
 
         });
 
-        // CLOSE MENU WHEN CLICKING OUTSIDE
+
+        // Close menu when clicking outside
+
         document.addEventListener("click", function (event) {
 
-            const clickedInsideMenu =
-                navLinks.contains(event.target);
-
-            const clickedToggle =
-                menuToggle.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedToggle) {
+            if (
+                !navLinks.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
 
                 navLinks.classList.remove("show");
 
@@ -71,12 +76,76 @@ document.addEventListener("DOMContentLoaded", function () {
                     "false"
                 );
 
-                menuToggle.textContent = "☰ Menu";
+                menuToggle.textContent = "☰";
 
             }
 
         });
 
     }
+
+
+    /* ======================================
+       FAQ ACCORDION
+    ====================================== */
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(function (item) {
+
+        const question = item.querySelector(".faq-question");
+        const icon = item.querySelector(".faq-icon");
+
+        if (!question || !icon) return;
+
+        question.addEventListener("click", function () {
+
+            const isAlreadyOpen = item.classList.contains("active");
+
+
+            // Close every FAQ first
+
+            faqItems.forEach(function (otherItem) {
+
+                otherItem.classList.remove("active");
+
+                const otherQuestion =
+                    otherItem.querySelector(".faq-question");
+
+                const otherIcon =
+                    otherItem.querySelector(".faq-icon");
+
+                if (otherQuestion) {
+                    otherQuestion.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+                }
+
+                if (otherIcon) {
+                    otherIcon.textContent = "+";
+                }
+
+            });
+
+
+            // Open selected FAQ if it was previously closed
+
+            if (!isAlreadyOpen) {
+
+                item.classList.add("active");
+
+                question.setAttribute(
+                    "aria-expanded",
+                    "true"
+                );
+
+                icon.textContent = "−";
+
+            }
+
+        });
+
+    });
 
 });
