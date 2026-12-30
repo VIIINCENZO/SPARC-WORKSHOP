@@ -1,4 +1,3 @@
-
 /* ==========================================
    SPARC INTERNATIONAL WORKSHOP
    COMPLETE WEBSITE JAVASCRIPT
@@ -6,9 +5,8 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-
     /* ======================================
-       1. AUTOMATIC COPYRIGHT YEAR
+       AUTOMATIC COPYRIGHT YEAR
     ====================================== */
 
     const yearElement = document.getElementById("year");
@@ -19,11 +17,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* ======================================
-       2. MOBILE NAVIGATION
+       MOBILE NAVIGATION
     ====================================== */
 
     const menuToggle = document.getElementById("menuToggle");
-
     const navLinks = document.getElementById("navLinks");
 
     if (menuToggle && navLinks) {
@@ -37,21 +34,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 String(isOpen)
             );
 
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation menu" : "Open navigation menu"
-            );
-
-            const menuSymbol = menuToggle.querySelector(".menu-symbol");
-
-            if (menuSymbol) {
-                menuSymbol.textContent = isOpen ? "✕" : "☰";
-            }
+            menuToggle.textContent = isOpen ? "✕" : "☰";
 
         });
 
 
-        // Close menu when a navigation link is selected
+        // Close menu after selecting a navigation link
 
         navLinks.querySelectorAll("a").forEach(function (link) {
 
@@ -64,17 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     "false"
                 );
 
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
-
-                const menuSymbol =
-                    menuToggle.querySelector(".menu-symbol");
-
-                if (menuSymbol) {
-                    menuSymbol.textContent = "☰";
-                }
+                menuToggle.textContent = "☰";
 
             });
 
@@ -85,13 +63,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.addEventListener("click", function (event) {
 
-            const clickedInsideMenu =
-                navLinks.contains(event.target);
-
-            const clickedToggle =
-                menuToggle.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedToggle) {
+            if (
+                !navLinks.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
 
                 navLinks.classList.remove("show");
 
@@ -100,17 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     "false"
                 );
 
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
-
-                const menuSymbol =
-                    menuToggle.querySelector(".menu-symbol");
-
-                if (menuSymbol) {
-                    menuSymbol.textContent = "☰";
-                }
+                menuToggle.textContent = "☰";
 
             }
 
@@ -120,76 +85,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* ======================================
-       3. FAQ ACCORDION
-       Native HTML DETAILS/SUMMARY
+       FAQ ACCORDION
     ====================================== */
 
-    const faqItems = document.querySelectorAll(
-        "#faqs details.faq-item"
-    );
+    const faqItems = document.querySelectorAll(".faq-item");
 
     faqItems.forEach(function (item) {
-
         item.addEventListener("toggle", function () {
+            if (!item.open) return;
 
-            // Keep only one FAQ open at a time
-
-            if (item.open) {
-
-                faqItems.forEach(function (otherItem) {
-
-                    if (otherItem !== item) {
-                        otherItem.open = false;
-                    }
-
-                });
-
-            }
-
-        });
-
-    });
-
-
-    /* ======================================
-       4. SMOOTH NAVIGATION
-    ====================================== */
-
-    document.querySelectorAll('a[href^="#"]').forEach(
-        function (link) {
-
-            link.addEventListener("click", function (event) {
-
-                const targetId = this.getAttribute("href");
-
-                if (!targetId || targetId === "#") {
-                    return;
+            faqItems.forEach(function (otherItem) {
+                if (otherItem !== item) {
+                    otherItem.open = false;
                 }
-
-                const targetElement =
-                    document.querySelector(targetId);
-
-                if (targetElement) {
-
-                    event.preventDefault();
-
-                    targetElement.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start"
-                    });
-
-                    history.replaceState(
-                        null,
-                        "",
-                        targetId
-                    );
-
-                }
-
             });
-
-        }
-    );
-
-
+        });
+    });
 });
