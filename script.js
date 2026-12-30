@@ -6,8 +6,9 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
     /* ======================================
-       AUTOMATIC COPYRIGHT YEAR
+       1. AUTOMATIC COPYRIGHT YEAR
     ====================================== */
 
     const yearElement = document.getElementById("year");
@@ -18,10 +19,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* ======================================
-       MOBILE NAVIGATION
+       2. MOBILE NAVIGATION
     ====================================== */
 
     const menuToggle = document.getElementById("menuToggle");
+
     const navLinks = document.getElementById("navLinks");
 
     if (menuToggle && navLinks) {
@@ -35,12 +37,21 @@ document.addEventListener("DOMContentLoaded", function () {
                 String(isOpen)
             );
 
-            menuToggle.textContent = isOpen ? "✕" : "☰";
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            const menuSymbol = menuToggle.querySelector(".menu-symbol");
+
+            if (menuSymbol) {
+                menuSymbol.textContent = isOpen ? "✕" : "☰";
+            }
 
         });
 
 
-        // Close menu after selecting a navigation link
+        // Close menu when a navigation link is selected
 
         navLinks.querySelectorAll("a").forEach(function (link) {
 
@@ -53,7 +64,17 @@ document.addEventListener("DOMContentLoaded", function () {
                     "false"
                 );
 
-                menuToggle.textContent = "☰";
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+                const menuSymbol =
+                    menuToggle.querySelector(".menu-symbol");
+
+                if (menuSymbol) {
+                    menuSymbol.textContent = "☰";
+                }
 
             });
 
@@ -64,10 +85,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.addEventListener("click", function (event) {
 
-            if (
-                !navLinks.contains(event.target) &&
-                !menuToggle.contains(event.target)
-            ) {
+            const clickedInsideMenu =
+                navLinks.contains(event.target);
+
+            const clickedToggle =
+                menuToggle.contains(event.target);
+
+            if (!clickedInsideMenu && !clickedToggle) {
 
                 navLinks.classList.remove("show");
 
@@ -76,7 +100,17 @@ document.addEventListener("DOMContentLoaded", function () {
                     "false"
                 );
 
-                menuToggle.textContent = "☰";
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+                const menuSymbol =
+                    menuToggle.querySelector(".menu-symbol");
+
+                if (menuSymbol) {
+                    menuSymbol.textContent = "☰";
+                }
 
             }
 
@@ -86,66 +120,76 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* ======================================
-       FAQ ACCORDION
+       3. FAQ ACCORDION
+       Native HTML DETAILS/SUMMARY
     ====================================== */
 
-    const faqItems = document.querySelectorAll(".faq-item");
+    const faqItems = document.querySelectorAll(
+        "#faqs details.faq-item"
+    );
 
     faqItems.forEach(function (item) {
 
-        const question = item.querySelector(".faq-question");
-        const icon = item.querySelector(".faq-icon");
+        item.addEventListener("toggle", function () {
 
-        if (!question || !icon) return;
+            // Keep only one FAQ open at a time
 
-        question.addEventListener("click", function () {
+            if (item.open) {
 
-            const isAlreadyOpen = item.classList.contains("active");
+                faqItems.forEach(function (otherItem) {
 
+                    if (otherItem !== item) {
+                        otherItem.open = false;
+                    }
 
-            // Close every FAQ first
-
-            faqItems.forEach(function (otherItem) {
-
-                otherItem.classList.remove("active");
-
-                const otherQuestion =
-                    otherItem.querySelector(".faq-question");
-
-                const otherIcon =
-                    otherItem.querySelector(".faq-icon");
-
-                if (otherQuestion) {
-                    otherQuestion.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-                }
-
-                if (otherIcon) {
-                    otherIcon.textContent = "+";
-                }
-
-            });
-
-
-            // Open selected FAQ if it was previously closed
-
-            if (!isAlreadyOpen) {
-
-                item.classList.add("active");
-
-                question.setAttribute(
-                    "aria-expanded",
-                    "true"
-                );
-
-                icon.textContent = "−";
+                });
 
             }
 
         });
 
     });
+
+
+    /* ======================================
+       4. SMOOTH NAVIGATION
+    ====================================== */
+
+    document.querySelectorAll('a[href^="#"]').forEach(
+        function (link) {
+
+            link.addEventListener("click", function (event) {
+
+                const targetId = this.getAttribute("href");
+
+                if (!targetId || targetId === "#") {
+                    return;
+                }
+
+                const targetElement =
+                    document.querySelector(targetId);
+
+                if (targetElement) {
+
+                    event.preventDefault();
+
+                    targetElement.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                    history.replaceState(
+                        null,
+                        "",
+                        targetId
+                    );
+
+                }
+
+            });
+
+        }
+    );
+
 
 });
