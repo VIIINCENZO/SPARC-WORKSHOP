@@ -1,29 +1,25 @@
 
 /* ==========================================
-   SPARC INTERNATIONAL WORKSHOP
-   WEBSITE JAVASCRIPT
+   SPARC WORKSHOP WEBSITE JAVASCRIPT
+   CLEAN AND CORRECTED VERSION
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // AUTOMATIC COPYRIGHT YEAR
-
+    // COPYRIGHT YEAR
     const year = document.getElementById("year");
 
     if (year) {
         year.textContent = new Date().getFullYear();
     }
 
-
     // MOBILE NAVIGATION
-
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
     if (menuToggle && navLinks) {
 
         // OPEN AND CLOSE MENU
-
         menuToggle.addEventListener("click", function () {
 
             const isOpen = navLinks.classList.toggle("show");
@@ -39,9 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
-        // CLOSE MENU AFTER NAVIGATION
-
+        // CLOSE MENU AFTER CLICKING A LINK
         navLinks.querySelectorAll("a").forEach(function (link) {
 
             link.addEventListener("click", function () {
@@ -59,9 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
         // CLOSE MENU WHEN CLICKING OUTSIDE
-
         document.addEventListener("click", function (event) {
 
             const clickedInsideMenu =
@@ -86,63 +78,5 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
-
-
-    // FAQ ACCORDION
-    // Only one question stays open at a time.
-
-    const faqItems = document.querySelectorAll(".faq-item");
-
-    faqItems.forEach(function (item) {
-
-        item.addEventListener("toggle", function () {
-
-            if (item.open) {
-
-                faqItems.forEach(function (otherItem) {
-
-                    if (otherItem !== item) {
-                        otherItem.open = false;
-                    }
-
-                });
-
-            }
-
-        });
-
-    });
-
-
-    // SMOOTH SCROLLING
-
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-
-        link.addEventListener("click", function (event) {
-
-            const targetId = this.getAttribute("href");
-
-            if (!targetId || targetId === "#") {
-                return;
-            }
-
-            const target = document.querySelector(targetId);
-
-            if (target) {
-
-                event.preventDefault();
-
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
-                history.replaceState(null, "", targetId);
-
-            }
-
-        });
-
-    });
 
 });
