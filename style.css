@@ -1378,3 +1378,130 @@ a {
         height: 250px !important;
     }
 }
+
+/* ==========================================
+   SPARC HERO & ACADEMIC PARTNERS ENHANCEMENT
+========================================== */
+
+/* University name below workshop title */
+.hero-text h2 {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-top: 4px;
+    margin-bottom: 5px;
+}
+
+/* Academic Partners main box */
+.collaboration-panel {
+    padding: 32px 22px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(23, 54, 91, 0.09);
+}
+
+/* Academic Partners heading */
+.collaboration-heading {
+    margin-bottom: 25px;
+}
+
+.collaboration-heading h3 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+/* Keep all three partner cards horizontally */
+.collaboration-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+/* Individual partner cards */
+.collaboration-card {
+    padding: 12px 9px;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+/* Larger campus photographs */
+.collaboration-image {
+    width: 100%;
+    height: 155px;
+    margin-bottom: 14px;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.collaboration-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Partner institution names */
+.collaboration-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 7px;
+    color: var(--navy);
+}
+
+/* Partner locations */
+.collaboration-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #404b57;
+}
+
+/* Tablet adjustments */
+@media (max-width: 900px) {
+    .collaboration-panel {
+        padding: 28px 20px;
+    }
+
+    .collaboration-image {
+        height: 150px;
+    }
+
+    .collaboration-card h4 {
+        font-size: 14px;
+    }
+
+    .collaboration-card p {
+        font-size: 13px;
+    }
+}
+
+/* Mobile adjustments - retain horizontal cards */
+@media (max-width: 600px) {
+    .hero-text h2 {
+        font-size: 22px;
+    }
+
+    .collaboration-panel {
+        padding: 22px 10px;
+    }
+
+    .collaboration-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .collaboration-image {
+        height: 95px;
+    }
+
+    .collaboration-card {
+        padding: 8px 4px;
+    }
+
+    .collaboration-card h4 {
+        font-size: 11px;
+    }
+
+    .collaboration-card p {
+        font-size: 10px;
+    }
+}
