@@ -1336,3 +1336,45 @@ a {
     }
 
 }
+
+/* ==========================================
+   SPEAKER IMAGE FIX – FULL FACE VISIBILITY
+========================================== */
+
+.speaker-image {
+    width: 100%;
+    height: 260px !important;
+    overflow: hidden;
+    background: #f5f7f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.speaker-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center center !important;
+    display: block;
+    transition: none !important;
+}
+
+/* Disable image zoom on hover to prevent cropping */
+.speaker-card:hover .speaker-image img {
+    transform: none !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .speaker-image {
+        height: 240px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .speaker-image {
+        height: 250px !important;
+    }
+}
